@@ -1,5 +1,7 @@
 # Data Model
 
+
+```
 Post
 
 * id: String
@@ -18,3 +20,4 @@ Post
 * map_address: JSON
 * lat: ﬂoat
 * lon:ﬂoat
+```
