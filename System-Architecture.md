@@ -4,7 +4,7 @@
 ```
 Post
 
-* id: String
+* id: String    [[to be generated from site link to ensure uniqueness between crawling activities]]
 * title: String
 * categories: Array<String>
 * location: String
