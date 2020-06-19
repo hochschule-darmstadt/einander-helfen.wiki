@@ -19,6 +19,5 @@ Post
 * source: string [[ e.g., www.ehrenamtssuche-hessen.de ]]
 * image: URL
 * map_address: JSON  [[result of request from map provider, e.g., Google maps or OSM. Use heuristics to determine best source for address, e.g., contact, organization or location]]
-* lat: ﬂoat  [[latitude; should be part of map_address. Only use as additional attribute if needed by ElasticSearch
-* lon: ﬂoat [[longitude]]
+* geo_location: Object [[{lat: float, lon: float}]]
 ```
