@@ -1,3 +1,38 @@
+# Web-Client
+The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
+
+The Client uses the [vue-router](https://router.vuejs.org/) plugin to implement the page as an [SPA](https://en.wikipedia.org/wiki/Single-page_application).
+
+The following pages are implemented:
+---
+
+## Home
+
+The default entrypoint of the application.
+The main feature is the search input group. It consists of four Elements:
+* Tag-Input: Here the user can hint for tags from an onthology or insert custom text to search for.
+* Location-Input: This field tries to autocomplete the input to a german zip and city combination for geo queries
+* Radius-Input: Here the user can set a radius to search around the selected location
+* Search-Button: With this button the search is being startet. It redirects the user to the resultpage.
+
+
+## ResultPage
+This is the main page of the application. It consists of two sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
+A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
+
+## Privacy
+
+A page where information about the privacy policy is being shown.
+
+## Imprint
+
+A page where legal texts are shown.
+
+## About Us
+
+A page where information about the project is being shown.
+
+
 # Data Model
 
 
