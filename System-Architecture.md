@@ -34,6 +34,15 @@ A page where legal texts are shown.
 A page where information about the project is being shown.
 
 
+# ETL (Extract/Transform/Load)
+To populate the ElasticSearch index an ETL batch process has been implemented.
+* First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
+* Then the crawled data gets processed
+  * New tags are being search in the newly acquired data. These tags can be used to expand the current tag ontology
+  * The tags then are being ranked according to their absolute frequency
+* At last the enhanced data gets inserted into the ElasticSearch index
+
+
 # Data Model
 
 
