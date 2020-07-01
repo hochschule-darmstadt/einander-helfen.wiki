@@ -35,6 +35,7 @@ A page where information about the project is being shown.
 
 
 # ETL (Extract/Transform/Load)
+
 To populate the ElasticSearch index an ETL batch process has been implemented.
 * First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
 * Then the crawled data gets processed
@@ -42,6 +43,32 @@ To populate the ElasticSearch index an ETL batch process has been implemented.
   * The tags then are being ranked according to their absolute frequency
 * At last the enhanced data gets inserted into the ElasticSearch index
 
+## Elasticsearch
+Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written.
+
+The Elasticsearch instance for the einanderhelfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
+
+## Data extraction
+
+The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. If you want to add more domains to the scraping process, the new file needs to be added to the sub directory and override the base scraper class and its functions to work. Every domain starts independently in an own thread. The scraping process for the ehrenamtsuche-hessen takes about an hour, since a lot of delay betweeen each page crawl needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
+
+## Data enhancement
+
+The first step of the enhancement process is to read the data from the extraction process and manipulate it.
+
+The data enhancement process scans the categories of the crawled data from ehrenamtsuche-hessen and writes possible new values to a file in the output directory which are not yet stored in the tag ontology.
+
+Right now, the data enhancement fixes the links of the organisation, and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. Furthermore the enhancement process needs to be extended to follow the same base class schema of the data extraction, since every new domain would possibly need a custom enhancement. 
+
+Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences of each tag in each post are accumulated which results to the ranking of the tags.
+
+The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
+
+## Upload to an Elasticsearch index
+
+The upload process to the elasticsearch server, reads the enhanced data from the filesystem and generates unique IDs based on the original link of the post by hashing it as a md5 hash.
+
+Afterwards it checks if the post index exists, deletes it and inserts the new data to the index.
 
 # Data Model
 
