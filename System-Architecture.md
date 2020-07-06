@@ -1,6 +1,6 @@
 ![System Architecture](images/Diagram.png)
 
-# Web-Client
+# WebApp
 The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
 
 The Client uses the [vue-router](https://router.vuejs.org/) plugin to implement the page as an [SPA](https://en.wikipedia.org/wiki/Single-page_application).
