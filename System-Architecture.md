@@ -108,3 +108,13 @@ Second, the script generates aggregated locations. That is, the script searches 
 Finally, the script saves all elements in a csv. The csv is placed into the public/files directory where it can be read by Vue.js.
 
 The script is executed once to create the final file. Since the postal codes changes over time (see https://www.deutschepost.de/de/d/deutsche-post-direkt/datafactory/download_postleitdaten.html), all files should be updated once a year.
+
+# Autocomplete location component
+
+The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the frontend component, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user sees ten different and sorted results in the dropdown list. With each character or number, the auto-complete is more precisely tailored to the users needs. The user must select one of the results with the mouse or by pressing 'enter'. After the user presses 'enter' again the search starts and he/she will be lead to the resultpage. 
+
+The selected values will be transferred on the results page and remain filled in. It is not possible to select a free text. If free text is entered and the component loses focus, the value is deleted. The selection of items depends on the postal code, the name, or a combination of both, starting with the postal code. Only ten of the selected items are displayed in the drop-down menu. The items are sorted according to their rank. The ten highest ranks are displayed. Since the same city may be displayed more than once, because it may have several postal codes, only five of the same city are displayed. If there are no five results due to this diversity, the results are filled up with the discarded values. 
+
+# Radius component
+
+In addition to the location search bar, the user can limit the search radius. For this purpose he can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
