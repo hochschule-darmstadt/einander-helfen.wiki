@@ -1,3 +1,5 @@
+![System Architecture](images/Diagram.png)
+
 # Web-Client
 The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
 
