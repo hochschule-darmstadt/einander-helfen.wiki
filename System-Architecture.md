@@ -14,7 +14,7 @@ The following pages are implemented:
 
 ## Home
 
-ADD IMAGE
+![Home](images/Home.png)
 
 The default entrypoint of the application.
 The main feature is the search input group. It consists of four elements:
@@ -26,6 +26,9 @@ The main feature is the search input group. It consists of four elements:
 A header is place in the top of the page. It shows the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. They are clickable and can be used for searching the shown tag.
 
 ## ResultPage
+
+![ResultPage](images/ResultPage.png)
+
 This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
 To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [ElasticSearch](https://www.elastic.co/elasticsearch/) index and receices the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
