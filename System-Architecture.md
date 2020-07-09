@@ -3,7 +3,7 @@
 # WebApp
 The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
 
-The Client uses the [vue-router](https://router.vuejs.org/) plugin to implement the page as an [SPA](https://en.wikipedia.org/wiki/Single-page_application).
+The client uses the [vue-router](https://router.vuejs.org/) plugin to implement the page as a [SPA](https://en.wikipedia.org/wiki/Single-page_application).
 
 The following pages are implemented:
 ---
@@ -11,7 +11,7 @@ The following pages are implemented:
 ## Home
 
 The default entrypoint of the application.
-The main feature is the search input group. It consists of four Elements:
+The main feature is the search input group. It consists of four elements:
 * Tag-Input: Here the user can hint for tags from an onthology or insert custom text to search for.
 * Location-Input: This field tries to autocomplete the input to a german zip and city combination for geo queries
 * Radius-Input: Here the user can set a radius to search around the selected location
@@ -48,11 +48,11 @@ To populate the ElasticSearch index an ETL batch process has been implemented.
 ## Elasticsearch
 Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written.
 
-The Elasticsearch instance for the einanderhelfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
+The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
 
 ## Data extraction
 
-The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. If you want to add more domains to the scraping process, the new file needs to be added to the sub directory and override the base scraper class and its functions to work. Every domain starts independently in an own thread. The scraping process for the ehrenamtsuche-hessen takes about an hour, since a lot of delay betweeen each page crawl needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
+The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. If you want to add more domains to the scraping process, the new file needs to be added to the sub directory and override the base scraper class and its functions to work. Every domain starts independently in an own thread. The scraping process for the ehrenamtsuche-hessen takes about an hour, since a lot of delay between each page crawl needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
 
 ## Data enhancement
 
@@ -86,7 +86,7 @@ Post
 * target_group: HTML String    [["Zielgruppe"]]
 * timing: HTML String    [[e.g., when to start]]
 * effort: HTML String    [["Zeitaufwand", e.g., 1 day per week]]
-* opportunities: HTML String    [["Möglichkeiten/Chancen, wie bieten an"]]
+* opportunities: HTML String    [["Möglichkeiten/Chancen, wir bieten an"]]
 * organization: HTML String    [[Name, address, phone, email etc. as HTML string from crawled website]]
 * contact: HTML String [[Name, address, phone, email etc. of contacting person as HTML string from crawled website]]
 * link: URL  [[linked of crawled website]]
@@ -97,7 +97,7 @@ Post
 ```
 
 
-# Backend auto-complete Location
+# Backend autocomplete Location
 
 To provide the data for the autocomplete location component on the homepage, a script was written in python. This script generates a file containing the composite name (postal code, location name and state), location name, postal code, state, lat, lon and the rank. The rank is the area in square kilometer. The composite name is used for the auto-complete function. The script reads three files. The file 'postcode_placename_state.csv' contains the postal code, the location name and the state. This file is provided by https://www.suche-postleitzahl.org/downloads (zuordnung_plz_ort). The next file 'postcode_area.csv' contains the postal code and the area. It can be retrieved from https://www.suche-postleitzahl.org/plz-karte-erstellen (plz-5stellig-daten.csv). The last file 'postcode_lat_lon.csv' contains the postal code, lat and lon. This file is hosted by the project OpenGeoDB, which provides a database that contains the geocoordinates and postal codes. The file can be found here: http://www.fa-technik.adfc.de/code/opengeodb/PLZ.tab.
 
@@ -111,10 +111,10 @@ The script is executed once to create the final file. Since the postal codes cha
 
 # Autocomplete location component
 
-The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the frontend component, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user sees ten different and sorted results in the dropdown list. With each character or number, the auto-complete is more precisely tailored to the users needs. The user must select one of the results with the mouse or by pressing 'enter'. After the user presses 'enter' again the search starts and he/she will be lead to the resultpage. 
+The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the frontend component, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user sees ten different and sorted results in the dropdown list. With each character or number, the autocomplete is more precisely tailored to the users needs. The user must select one of the results with the mouse or by pressing 'enter'. After the user presses 'enter' again the search starts and he/she will be lead to the resultpage. 
 
 The selected values will be transferred on the results page and remain filled in. It is not possible to select a free text. If free text is entered and the component loses focus, the value is deleted. The selection of items depends on the postal code, the name, or a combination of both, starting with the postal code. Only ten of the selected items are displayed in the drop-down menu. The items are sorted according to their rank. The ten highest ranks are displayed. Since the same city may be displayed more than once, because it may have several postal codes, only five of the same city are displayed. If there are no five results due to this diversity, the results are filled up with the discarded values. 
 
 # Radius component
 
-In addition to the location search bar, the user can limit the search radius. For this purpose he can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
+In addition to the location search bar, the user can limit the search radius. For this purpose he/she can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
