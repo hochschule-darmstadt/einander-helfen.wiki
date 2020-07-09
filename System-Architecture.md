@@ -6,49 +6,60 @@ The Web-Client for the 'einander-helfen' project has been written using [vuejs](
 The client uses the [vue-router](https://router.vuejs.org/) plugin to implement the page as a [SPA](https://en.wikipedia.org/wiki/Single-page_application).
 
 The following pages are implemented:
----
+* Home
+* ResultPage
+* About Us
+* Imprint
+* Privacy
 
 ## Home
 
+ADD IMAGE
+
 The default entrypoint of the application.
 The main feature is the search input group. It consists of four elements:
-* Tag-Input: Here the user can hint for tags from an onthology or insert custom text to search for.
-* Location-Input: This field tries to autocomplete the input to a german zip and city combination for geo queries
-* Radius-Input: Here the user can set a radius to search around the selected location
+* Searchbar: Here the user can hint for tags from an onthology or insert custom text to search for.
+* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#autocomplete-location-component): This field tries to autocomplete the input to a german zip and city combination for geo queries
+* [Radius-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#radius-component): Here the user can set a radius to search around the selected location
 * Search-Button: With this button the search is being startet. It redirects the user to the resultpage.
 
+A header is place in the top of the page. It shows the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. They are clickable and can be used for searching the shown tag.
 
 ## ResultPage
-This is the main page of the application. It consists of two sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
+This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
 To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [ElasticSearch](https://www.elastic.co/elasticsearch/) index and receices the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
 
-## Privacy
-
-A page where information about the privacy policy is being shown.
-
-## Imprint
-
-A page where legal texts are shown.
+The map view shows the location of the loaded posts. You can hover every pin to see the title of the corresponding post. The detail view shows all information of a post. The displayed data matches the [data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model).
 
 ## About Us
 
-A page where information about the project is being shown.
+A page that displays information about the use and background of the project.
+
+## Imprint
+
+A page where legal texts are shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
+
+All image sources are also referenced.
+
+## Privacy
+
+A page where information about the privacy policy is being shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
 
 
 # ETL (Extract/Transform/Load)
 
+Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written.
+
+The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
+
+## Overview
 To populate the ElasticSearch index an ETL batch process has been implemented.
 * First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
 * Then the crawled data gets processed
   * New tags are being search in the newly acquired data. These tags can be used to expand the current tag ontology
   * The tags then are being ranked according to their absolute frequency
 * At last the enhanced data gets inserted into the ElasticSearch index
-
-## Elasticsearch
-Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written.
-
-The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
 
 ## Data extraction
 
@@ -96,9 +107,9 @@ Post
 * geo_location: Object [[{lat: float, lon: float}]]
 ```
 
+# Backend
 
-# Backend autocomplete Location
-
+## Backend autocomplete Location
 To provide the data for the autocomplete location component on the homepage, a script was written in python. This script generates a file containing the composite name (postal code, location name and state), location name, postal code, state, lat, lon and the rank. The rank is the area in square kilometer. The composite name is used for the auto-complete function. The script reads three files. The file 'postcode_placename_state.csv' contains the postal code, the location name and the state. This file is provided by https://www.suche-postleitzahl.org/downloads (zuordnung_plz_ort). The next file 'postcode_area.csv' contains the postal code and the area. It can be retrieved from https://www.suche-postleitzahl.org/plz-karte-erstellen (plz-5stellig-daten.csv). The last file 'postcode_lat_lon.csv' contains the postal code, lat and lon. This file is hosted by the project OpenGeoDB, which provides a database that contains the geocoordinates and postal codes. The file can be found here: http://www.fa-technik.adfc.de/code/opengeodb/PLZ.tab.
 
 First the script reads the three files. Then the script iterates over all the elements in the file containing the postal code, location name and state. In each step the script searches for the respective entry in the other two files using the postal code. If there is no entry for lat and lon, the script queries the OpenStreetMap API to get the location.
@@ -109,12 +120,12 @@ Finally, the script saves all elements in a csv. The csv is placed into the publ
 
 The script is executed once to create the final file. Since the postal codes changes over time (see https://www.deutschepost.de/de/d/deutsche-post-direkt/datafactory/download_postleitdaten.html), all files should be updated once a year.
 
-# Autocomplete location component
+# Frontend
 
+## Autocomplete location component
 The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the frontend component, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user sees ten different and sorted results in the dropdown list. With each character or number, the autocomplete is more precisely tailored to the users needs. The user must select one of the results with the mouse or by pressing 'enter'. After the user presses 'enter' again the search starts and he/she will be lead to the resultpage. 
 
 The selected values will be transferred on the results page and remain filled in. It is not possible to select a free text. If free text is entered and the component loses focus, the value is deleted. The selection of items depends on the postal code, the name, or a combination of both, starting with the postal code. Only ten of the selected items are displayed in the drop-down menu. The items are sorted according to their rank. The ten highest ranks are displayed. Since the same city may be displayed more than once, because it may have several postal codes, only five of the same city are displayed. If there are no five results due to this diversity, the results are filled up with the discarded values. 
 
-# Radius component
-
+## Radius component
 In addition to the location search bar, the user can limit the search radius. For this purpose he/she can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
