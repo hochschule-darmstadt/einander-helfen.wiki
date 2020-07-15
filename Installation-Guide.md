@@ -36,3 +36,5 @@ pip install -r src/requirements.txt
 You then can run the ETL-Batch by calling `python src/main.py`
 
 This assumes you have an ElasticSearch instance running at 127.0.0.1:9200
+
+For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read.
