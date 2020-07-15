@@ -31,7 +31,7 @@ The header is placed on the top of the page. It contains the logo from einander-
 
 This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
-To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [ElasticSearch](https://www.elastic.co/elasticsearch/) index and receives the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
+To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [Elasticsearch](https://www.elastic.co/elasticsearch/) index and receives the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
 
 The map view shows the location of the loaded posts. You can hover every pin to see the title of the corresponding post. The detail view shows all information of a post. The displayed data matches the [data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model).
 
@@ -52,39 +52,39 @@ A page where information about the privacy policy is being shown. [e-recht24](ht
 
 # ETL (Extract/Transform/Load)
 
-Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be written.
+Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be constructed.
 
-The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen in this index, the data is preprocessed to JSON format using python scripts.
+The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen to this index, the data is preprocessed to JSON format using python scripts.
 
 ## Overview
-To populate the ElasticSearch index an ETL batch process has been implemented.
+To populate the Elasticsearch index an ETL batch process has been implemented.
 * First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
 * Then the crawled data gets processed
-  * New tags are being search in the newly acquired data. These tags can be used to expand the current tag ontology
-  * The tags then are being ranked according to their absolute frequency
-* At last the enhanced data gets inserted into the ElasticSearch index
+  * New tags are being searched in the newly acquired data. These tags can be used to expand the current tag ontology
+  * The tags then are being ranked according to their absolute (term) frequency
+* Finally the enhanced data gets inserted into the Elasticsearch index
 
 ## Data extraction
 
-The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. If you want to add more domains to the scraping process, the new file needs to be added to the sub directory and override the base scraper class and its functions to work. Every domain starts independently in an own thread. The scraping process for the ehrenamtsuche-hessen takes about an hour, since a lot of delay between each page crawl needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
+The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. Adding more domains to the scraping process can be done by adding the new file to the sub directory as well as overriding the base scraper class and its functions. Every domain starts independently in its own thread. The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot of delay between each page crawlings needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
 
 ## Data enhancement
 
 The first step of the enhancement process is to read the data from the extraction process and manipulate it.
 
-The data enhancement process scans the categories of the crawled data from ehrenamtsuche-hessen and writes possible new values to a file in the output directory which are not yet stored in the tag ontology.
+The data enhancement process scans the categories of the crawled data from ehrenamtsuche-hessen and writes those possible new values to a file in the output directorym, which are not yet stored in the tag ontology.
 
-Right now, the data enhancement fixes the links of the organisation, and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. Furthermore the enhancement process needs to be extended to follow the same base class schema of the data extraction, since every new domain would possibly need a custom enhancement. 
+Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. Furthermore, the enhancement process needs to be extended to follow the same base class schema of the data extraction, since every new domain would possibly need a custom enhancement. 
 
-Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences of each tag in each post are accumulated which results to the ranking of the tags.
+Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
 
 The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
 
 ## Upload to an Elasticsearch index
 
-The upload process to the elasticsearch server, reads the enhanced data from the filesystem and generates unique IDs based on the original link of the post by hashing it as a md5 hash.
+The upload process to the Elasticsearch server reads the enhanced data from the filesystem and generates unique IDs based on the original link of the posts by hashing it as a md5 hash.
 
-Afterwards it checks if the post index exists, deletes it and inserts the new data to the index.
+Afterwards, it checks if the post index exists, deletes it if it does exist and inserts the new data to the index.
 
 # Data Model
 
@@ -128,7 +128,7 @@ The script is executed once to create the final file. Since the postal codes cha
 ## Searchbar component
 The searchbar is placed in the header component of all pages, except on the Home.vue page. On that page it is clustered with the location component, the radius component and the search button on the center of the screen.
  
-The searchbar is implemented via a v-combobox. Searching for user inputs is being done by matching the search term with the posts made available by elasticsearch via search query. In particular, the fields "task", "title" and "categories" from posts are matched against the search query. Multiple search terms are connected via 'OR' to find any matching posts (especially relevant for the header embedded searchbar). Utilizing elasticsearch for searching, the services implemented in Dataservice.ts, particularly DataService.findBySelection, are used. Matched posts are shown at the ResultPage.vue. 
+The searchbar is implemented via a v-combobox. Searching for user inputs is being done by matching the search term with the posts made available by Elasticsearch via search query. In particular, the fields "task", "title" and "categories" from posts are matched against the search query. Multiple search terms are connected via 'OR' to find any matching posts (especially relevant for the header embedded searchbar). Utilizing Elasticsearch for searching, the services implemented in Dataservice.ts, particularly DataService.findBySelection, are used. Matched posts are shown at the ResultPage.vue. 
 
 Items available for autocompletion are loaded from the tags-einander-helfen.csv. In general, the "label" field is used for representing items for autocompletion. When the user inputs a term that would match with the "synonyms" field of an item, the items are repesented as a concatinated string of the label and the synonym in brackets (e.g. "Aufsicht (Beaufsichtigung)"). The items available for autocompletion are currently only ranked via placement of the search term: Does the beginning of the autocompleted item match with the search term (high priority, ranking: 2.0), is the search term a successive word of the autocompleted item (medium priority, ranking: 1.0) or is the search term just a substring of any other part from the autocompleted item (low priority, ranking 0.5)? Items displayed in the autocomplete dropdown are ordered based on this ranking, in descending order, from high to low. 
 
