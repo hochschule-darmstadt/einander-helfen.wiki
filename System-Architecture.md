@@ -86,6 +86,11 @@ The upload process to the Elasticsearch server reads the enhanced data from the 
 
 Afterwards, it checks if the post index exists, deletes it if it does exist and inserts the new data to the index.
 
+## Automatic Cron Job Execution
+On the staging server, a cron job is executed every night at 2a.m. which performs the whole ETL process and afterwards packages the enhanced data in an archive and makes it available for file transfer to the production server.
+
+On the production server, the script `get_data_from_staging.sh` can be executed to get the archived data from the staging server and extract it to the right location. If the production should get updatet, the `upload_to_elastic.sh` script can be executed.
+
 # Data Model
 
 
