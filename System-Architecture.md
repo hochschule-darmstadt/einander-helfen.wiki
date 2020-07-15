@@ -95,6 +95,8 @@ Afterwards, it checks if the post index exists, deletes it if it does exist and 
 ## Automatic Cron Job Execution
 On the staging server, a cron job is executed every night at 2a.m. which performs the whole ETL process and afterwards packages the enhanced data in an archive and makes it available for file transfer to the production server.
 
+Errors which occur during the ETL execution are stored under data_extraction/errors and are named like `%domain_name%%timestamp%.log`. The timestamp ist formatted like YearMonthDayTHourMinuteSecond.
+
 On the production server, the script `get_data_from_staging.sh` can be executed to get the archived data from the staging server and extract it to the right location. If the production index should get updated, the `upload_to_elastic.sh` script can be executed.
 
 # Data Model
