@@ -66,15 +66,21 @@ To populate the Elasticsearch index an ETL batch process has been implemented.
 
 ## Data extraction
 
-The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is called in the run function of the main.py file. Those instances are located in a sub folder of the data extraction directory. Adding more domains to the scraping process can be done by adding the new file to the sub directory as well as overriding the base scraper class and its functions. Every domain starts independently in its own thread. The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot of delay between each page crawlings needed to be added so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then stored in a dictionary object and saved to the data directory on the filesystem with the scraper name as the filename in JSON format. If there are more scraper instances, a file for each domain is written.
+The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is imported and called in the main.py with `run_extraction()`. 
+
+The scraper instances are located in a sub folder of the data extraction directory (data_extraction/scraper). Adding more domains to the scraping process can be done by adding the new file to the sub directory as well as overriding the base scraper class and its functions (`parse` and `add_urls`). Every domain starts independently in its own thread. 
+
+The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot of delay, which is defined in a variable and can be changed on demand, between each page crawl is needed so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then saved to the data directory on the filesystem with the name of the scraper as the filename in JSON format - For each scraper instance, a file is written.
 
 ## Data enhancement
 
 The first step of the enhancement process is to read the data from the extraction process and manipulate it.
 
-The data enhancement process scans the categories of the crawled data from ehrenamtsuche-hessen and writes those possible new values to a file in the output directorym, which are not yet stored in the tag ontology.
+Like the data_extraction process, every domain has its own data_enhancement instance, which enhances the crawled data specifically for each domain. A enhancement file for a new domain needs to be added to the data_enhancement/domain folder. The `default.py` does enhancements which can be applied to every domain like the tag_ontology related processing. 
 
-Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. Furthermore, the enhancement process needs to be extended to follow the same base class schema of the data extraction, since every new domain would possibly need a custom enhancement. 
+The `default.py` execution scans the categories of the crawled data from ehrenamtsuche-hessen and writes those possible new values to a file in the output directory, which are not yet stored in the tag ontology. This needs to be extended for every new domain.
+
+Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. 
 
 Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
 
