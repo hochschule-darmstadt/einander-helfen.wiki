@@ -18,7 +18,7 @@ The following pages are implemented:
 
 The default entrypoint of the application.
 The main feature is the search input group. It consists of four elements:
-* Searchbar: Here the user can hint for tags from an onthology or insert custom text to search for.
+* [Searchbar](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#searchbar-component): Here the user can hint for tags from an onthology or insert custom text to search for.
 * [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#autocomplete-location-component): This field tries to autocomplete the input to a german postal code and city combination for geo queries
 * [Radius-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#radius-component): Here the user can set a radius to search around the selected location
 * Search-Button: With this button the search is being started. It redirects the user to the resultpage.
