@@ -29,11 +29,11 @@ Clone this repository via git and install the dependencies:
 
 ```
 git clone https://github.com/hochschule-darmstadt/einander-helfen.git
-cd einander-helfen/scripts
-pip install -r src/requirements.txt
+cd einander-helfen/etl
+pip install -r requirements.txt
 ```
 
-You then can run the ETL-Batch by calling `python src/main.py`
+You then can run the ETL-Batch by calling `python main.py`
 
 This assumes you have an ElasticSearch instance running at 127.0.0.1:9200
 
