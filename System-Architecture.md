@@ -121,7 +121,10 @@ Post(JSON Object)
 * link: URL  [[linked of crawled website]]
 * source: string [[ e.g., www.ehrenamtssuche-hessen.de ]]
 * image: URL
-* geo_location: JSON Object [[{lat: float, lon: float}]]
+* geo_location: JSON Object [
+                             lat: float,
+                             lon: float
+                            ]
 * post_struct: JSON Object[
 			* id: String    [[copy of Post id]]
 			* title: String [[copy of Post title, but cleaned up]] 
