@@ -141,13 +141,17 @@ Post(JSON Object)
 			* opportunities: String    [[copy of Post-attribute, but cleaned up]]
 			* organization: JSON Object[[Name, address, phone, email etc. as cleaned up json]
 						name: String
-						address: String
+						zipcode: integer
+						city: String
+						street: String
 						phone: integer
 						email: string
 						]
 			* contact: JSON Object[[Name, address, phone, email etc. of contacting person as cleaned up json]
 						name: String
-						address: String
+						zipcode: integer
+						city: String
+						street: String
 						phone: integer
 						email: string
 						]
@@ -203,14 +207,18 @@ Post(JSON Object)
       "task":"Laut den Vereinten Nationen (UN) kommt jeder vierte Grundschüler in Deutschland ohne Frühstück in die Schule, leidet dort Hunger und kann sich nicht konzentrieren. Aus diesem Grund entschloß sich die Schauspielerin Uschi Glas 2009, diesen Kindern zu helfen. Daraus entstand in der Folge der Verein brotZeit e.V., der mittlerweile in 10 Förderregionen in Deutschland tätig ist. Nun sollen auch in Frankfurt bis zu 25 Grundschulen vom Verein mit einem kostenlosen Schulfrühstück versorgt werden. Hierfür werden dringend Frühstückshelfer gesucht! Vor Unterrichtsbeginn bereiten aktive Senioren, Vorruheständler, Frührentner (\"55 plus\") in den Räumen der Schule ein ausgewogenes und reichhaltiges Frühstücksbüfett, bestehend aus Tee, Milch, Müsli, Obst, Vollkornbrot, Wurst, Käse, Marmelade, Gurke, Apfel und vielem mehr, zu. Gesucht werden engagierte und flexible Menschen, die Spaß und Freude daran haben, bei der Frühstücksausgabe für die Kinder mitzuhelfen. Sie bereiten das Frühstück vor und nach, unterstützen die Kinder liebevoll und geben Hilfestellung. Zeitaufwand ca. 2 Std., Anzahl der Einsatztage in Abstimmung. Es wird für die ehrenamtliche Tätigkeit eine Aufwandsentschädigung im Rahmen der so genannten Übungsleiterpauschale gezahlt. Weitere Informationen zur Aufgabe, Zeitrahmen, Vergütung, persönliche Voraussetzungen, erhalten Interessierte von der Projektleiterin Kirstin Leonhardt unter Telefon 01590 / 1837960 oder per E-Mail an Leonhardt@brotzeit.schule",
       "organization":{
          "name":"brotZeit e.V.",
-         "address":"",
+         "zipcode":"",
+         "city":"",
+         "street":"",
          "phone":"",
          "email":"",
          "link":"https://www.ehrenamtssuche-hessen.de/index.cfm?searchTab=organization_detail&amp;organizationId=69040&amp;"
       },
       "contact":{
          "name":"Frau Martha Musterfrau",
-         "address":"",
+         "zipcode":"",
+         "city":"",
+         "street":"",
          "phone":"012345679901",
          "email":"MarthaMusterfrau@brotzeit.schule"
       },
