@@ -130,7 +130,7 @@ Post(JSON Object)
 			* title: String [[copy of Post title, but cleaned up]] 
 			* categories: Array<String>    [[based on tag ontology]]
 			* location: JSON Object[
-						zipcode: integer
+						zipcode: String
 						city: String
 						street: String
 						]
@@ -141,18 +141,18 @@ Post(JSON Object)
 			* opportunities: String    [[copy of Post-attribute, but cleaned up]]
 			* organization: JSON Object[[Name, address, phone, email etc. as cleaned up json]
 						name: String
-						zipcode: integer
+						zipcode: String
 						city: String
 						street: String
-						phone: integer
+						phone: String
 						email: string
 						]
 			* contact: JSON Object[[Name, address, phone, email etc. of contacting person as cleaned up json]
 						name: String
-						zipcode: integer
+						zipcode: String
 						city: String
 						street: String
-						phone: integer
+						phone: String
 						email: string
 						]
 			* link: URL  [[linked of crawled website]]
