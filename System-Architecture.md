@@ -120,7 +120,6 @@ Post(JSON Object)
 * contact: HTML String [[Name, address, phone, email etc. of contacting person as HTML string from crawled website]]
 * link: URL  [[linked of crawled website]]
 * source: string [[ e.g., www.ehrenamtssuche-hessen.de ]]
-* image: URL
 * geo_location: JSON Object [
                              lat: float,
                              lon: float
@@ -157,7 +156,6 @@ Post(JSON Object)
 						]
 			* link: URL  [[linked of crawled website]]
 			* source: string [[ e.g., www.ehrenamtssuche-hessen.de ]]
-			* image: URL
 			* geo_location: JSON Object[
 						lat: float
 						lon: float
@@ -186,7 +184,6 @@ Post(JSON Object)
    "contact":"<div>\n Frau Martha Musterfrau\n <br/>\n<p>\n<a href=\"http://www.brotzeitfuerkinder.com\" rel=\"noopener\" target=\"_blank\">\n<i class=\"fa fa-globe\">\n</i>\n   www.brotzeitfuerkinder.com\n  </a>\n</p>\n<i class=\"fa fa-at\">\n</i>\n<a href=\"mailto:MarthaMusterfrau@brotzeit.schule\">\n  MarthaMusterfrau@brotzeit.schule\n </a>\n<br/>\n<i class=\"fa fa-phone\">\n</i>\n 012345 / 6789012\n <br/>\n</div>\n",
    "link":"https://www.ehrenamtssuche-hessen.de/index.cfm?searchTab=job_entry_detail&jobEntryId=102688&searchLocationId=0&searchDistance=0&searchSectorIds=&searchSearchterm=&backLink=%3Fparam%26searchTab%3Dentries%26countyId%3D23%26locationId%3D423",
    "source":"www.ehrenamtssuche-hessen.de",
-   "image":"https://www.ehrenamtssuche-hessen.de/resources/img/hessenlogo_h180.png",
    "geo_location":{
       "lat":51.0667,
       "lon":8.8
@@ -224,7 +221,6 @@ Post(JSON Object)
       },
       "link":"https://www.ehrenamtssuche-hessen.de/index.cfm?searchTab=job_entry_detail&jobEntryId=102688&searchLocationId=0&searchDistance=0&searchSectorIds=&searchSearchterm=&backLink=%3Fparam%26searchTab%3Dentries%26countyId%3D23%26locationId%3D423",
       "source":"www.ehrenamtssuche-hessen.de",
-      "image":"https://www.ehrenamtssuche-hessen.de/resources/img/hessenlogo_h180.png",
       "geo_location":{
          "lat":51.0667,
          "lon":8.8
