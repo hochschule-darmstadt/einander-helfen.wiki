@@ -129,6 +129,7 @@ Post(JSON Object)
 			* title: String [[copy of Post title, but cleaned up]] 
 			* categories: Array<String>    [[based on tag ontology]]
 			* location: JSON Object[
+                                                country: String
 						zipcode: String
 						city: String
 						street: String
@@ -197,6 +198,7 @@ Post(JSON Object)
          "Kommunikative"
       ],
       "location":{
+         "Country":"Deutschland",
          "zipcode":"",
          "city":"Frankfurt am Main",
          "street":""
