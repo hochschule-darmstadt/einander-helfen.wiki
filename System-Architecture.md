@@ -113,6 +113,8 @@ Post(JSON Object)
 * location: String    [["Einsatzort"]]
 * task: HTML String    [["Aufgabe/Aufgabenfeld", as HTML text from crawled website]]
 * target_group: HTML String    [["Zielgruppe"]]
+* prerequisites: HTML String [["Führerschein"]]
+* language_skills: HTML String [["Englisch, Franzözisch"]]
 * timing: HTML String    [[e.g., when to start]]
 * effort: HTML String    [["Zeitaufwand", e.g., 1 day per week]]
 * opportunities: HTML String    [["Möglichkeiten/Chancen, wir bieten an"]]
