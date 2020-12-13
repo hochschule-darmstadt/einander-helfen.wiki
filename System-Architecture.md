@@ -67,6 +67,10 @@ To populate the Elasticsearch index an ETL batch process has been implemented.
 This process is shown in the following BPMN diagram.
 ![ETL BPMN diagram](images/einanderhelfen_etl_bpmn.png)
 
+## Execution
+
+The ETL process is executed by a crontab which is registerd for the `etl` user on the live server. It is executed every day at `00:00`. There is no automatic execution on the staging server.
+
 ## Data extraction
 
 The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is imported and called in the main.py with `run_extraction()`. 
@@ -74,10 +78,6 @@ The extraction process starts with checking the file system of the scraper direc
 The scraper instances are located in a sub folder of the data extraction directory (data_extraction/scraper). Adding more domains to the scraping process can be done by adding the new file to the sub directory as well as overriding the base scraper class and its functions (`parse` and `add_urls`). Every domain starts independently in its own thread. 
 
 The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot of delay, which is defined in a variable and can be changed on demand, between each page crawl is needed so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then saved to the data directory on the filesystem with the name of the scraper as the filename in JSON format - For each scraper instance, a file is written.
-
-## Execution
-
-The ETL process is executed by a crontab which is registerd for the `etl` user on the live server. It is executed every day at `00:00`. There is no automatic execution on the staging server.
 
 ## Data enhancement
 
