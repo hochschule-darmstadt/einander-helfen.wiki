@@ -255,6 +255,24 @@ Finally, the script saves all elements in a csv. The csv is placed into the publ
 
 The script is executed once to create the final file. Since the postal codes changes over time (see https://www.deutschepost.de/de/d/deutsche-post-direkt/datafactory/download_postleitdaten.html), all files should be updated once a year.
 
+## Logging
+Logging is done by using singleton instances of the default logging class of python. The project uses different logger instances to better structure the logging output. Certain modules share a logging instance while other have individual logging instances. There are 4 types of logging instances:
+* general_etl : logs the general etl process like starting / stopping the etl process as well as functions that don't have a clear area of responsibility (like reading / writing json files) and is shared amongst these modules
+* enhancement: logs everything relating to the enhancement process and is shared across all enhancement modules
+* elastic: logs everything relating to the elastic search component of the etl process
+* individual loggers named after crawlers: these crawler log everything relating to the crawling process of the associated crawler
+The individual logging instances can be requested via the methods provided in the LoggerFactory module.
+
+In addition to the individual loggers, there are different levels associated with each log message. The levels that are relevant to this project in ascending order and their uses are:
+* DEBUG - A debug level logging call should be at the start of every function. General progress messages like the finishing of crawling a site or URL should be under DEBUG level as well since overall progress is tracked and displayed separately.
+* INFO - For general information that might be interesting at runtime, like the completion of the etl process, start of the elastic search upload.
+* WARNING - For errors that are detected but can be mitigated without aborting the current process.
+* ERROR - For errors that are detected that force to abort a task or process without recovery.
+* Exception - While strictly speaking not a different level, it is essentially an ERROR level message. This should be used whenever an exception is caught as it will store the stacktrace in the log file together with the exception.
+
+The writing of logfile and displaying of log messages is separated. Default behaviour is only messages with level INFO or above will get displayed to the default output while all messages of level DEBUG or above will be logged in the corresponding logfile.
+
+
 # Frontend
 
 ## Searchbar component
