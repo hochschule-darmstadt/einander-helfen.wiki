@@ -69,7 +69,7 @@ This process is shown in the following BPMN diagram.
 
 ## Execution
 
-The ETL process is executed by a crontab which is registerd for the `etl` user on the live server. It is executed every day at `00:00`. There is no automatic execution on the staging server.
+The ETL process is executed by a crontab which is registerd for the `etl` user on the live server. It is executed every day at `01:00`. There is no automatic execution on the staging server.
 
 ## Data extraction
 
