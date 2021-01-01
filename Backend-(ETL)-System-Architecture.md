@@ -1,0 +1,72 @@
+# ETL (Extract/Transform/Load)
+Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be constructed.
+
+The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen to this index, the data is preprocessed to JSON format using python scripts.
+
+
+## Overview
+To populate the Elasticsearch index an ETL batch process has been implemented.
+* First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
+* Then the crawled data gets processed
+  * New tags are being searched in the newly acquired data. These tags can be used to expand the current tag ontology
+  * The tags then are being ranked according to their absolute (term) frequency
+* Finally the enhanced data gets inserted into the Elasticsearch index
+
+This process is shown in the following BPMN diagram.
+![ETL BPMN diagram](images/einanderhelfen_etl_bpmn.png)
+
+
+## Data extraction
+The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is imported and called in the main.py with `run_extraction()`. 
+
+The scraper instances are located in a sub folder of the data extraction directory (data_extraction/scraper). Adding more domains to the scraping process can be done by adding the new file to the sub directory as well as overriding the base scraper class and its functions (`parse` and `add_urls`). Every domain starts independently in its own thread. 
+
+The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot of delay, which is defined in a variable and can be changed on demand, between each page crawl is needed so the backend of ehrenamtsuche-hessen has enough time to respond with correct data. The data is then saved to the data directory on the filesystem with the name of the scraper as the filename in JSON format - For each scraper instance, a file is written.
+
+
+## Data enhancement
+`OUT OF DATE`
+
+The first step of the enhancement process is to read the data from the extraction process and manipulate it.
+
+Like the data_extraction process, every domain has its own data_enhancement instance, which enhances the crawled data specifically for each domain. A enhancement file for a new domain needs to be added to the data_enhancement/domain folder. The `default.py` does enhancements which can be applied to every domain like the tag_ontology related processing. 
+
+The `default.py` execution scans the categories of the crawled data from ehrenamtsuche-hessen and writes those possible new values to a file in the output directory, which are not yet stored in the tag ontology. This needs to be extended for every new domain.
+
+Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. 
+
+Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
+
+The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
+
+## Upload to an Elasticsearch index
+The first thing to check is whether the `posts` index exists. If this is the case, this index will be removed. This is done so that no remnants of the previous record exist. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`.
+
+The upload process to the Elasticsearch server reads the enhanced data from the filesystem and generates unique IDs based on the original link of the posts by hashing it as a md5 hash.
+
+
+## Automatic Cron Job Execution
+The ETL process is executed by a crontab which is registerd for the `etl` user on the live server. It is executed every day at `01:00`. It executes the whole ETL process. There is no automatic execution on the staging server. The ETL process can be started with the `run_etl.sh` script which can be found in the `etl/scripts` directory.
+
+During the execution of the ETL process log files are created. They are stored in the `etl/logs` directory. The are multiple log files. The is a genreal ETL log file (`general_etl.log`) and one log file for every scraped website. The log is named after the domain name (`domain_name.log`). The log file contain all possible log levels (More information in the chapter Logging).
+
+DEPRECATED (But still existing):
+On the production server, the script `get_data_from_staging.sh` can be executed to get the archived data from the staging server and extract it to the right location. If the production index should get updated, the `upload_to_elastic.sh` script can be executed.
+
+
+## Logging
+Logging is done by using singleton instances of the default logging class of python. The project uses different logger instances to better structure the logging output. Certain modules share a logging instance while other have individual logging instances. There are 4 types of logging instances:
+* general_etl : logs the general etl process like starting / stopping the etl process as well as functions that don't have a clear area of responsibility (like reading / writing json files) and is shared amongst these modules
+* enhancement: logs everything relating to the enhancement process and is shared across all enhancement modules
+* elastic: logs everything relating to the elastic search component of the etl process
+* individual loggers named after crawlers: these crawler log everything relating to the crawling process of the associated crawler
+The individual logging instances can be requested via the methods provided in the LoggerFactory module.
+
+In addition to the individual loggers, there are different levels associated with each log message. The levels that are relevant to this project in ascending order and their uses are:
+* DEBUG - A debug level logging call should be at the start of every function. General progress messages like the finishing of crawling a site or URL should be under DEBUG level as well since overall progress is tracked and displayed separately.
+* INFO - For general information that might be interesting at runtime, like the completion of the etl process, start of the elastic search upload.
+* WARNING - For errors that are detected but can be mitigated without aborting the current process.
+* ERROR - For errors that are detected that force to abort a task or process without recovery.
+* Exception - While strictly speaking not a different level, it is essentially an ERROR level message. This should be used whenever an exception is caught as it will store the stacktrace in the log file together with the exception.
+
+The writing of logfile and displaying of log messages is separated. Default behaviour is only messages with level INFO or above will get displayed to the default output while all messages of level DEBUG or above will be logged in the corresponding logfile.
