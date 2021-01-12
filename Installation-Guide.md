@@ -51,7 +51,7 @@ You can execute the execute the tests which are located in the `test` directory 
 
 ```
 $ cd <einander-helfen>/etl
-$ python3 -m unittest (the tests do currently not work)
+$ python3 -m unittest
 ```
 
 For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read. (The linked REAMD needs to be updated)
