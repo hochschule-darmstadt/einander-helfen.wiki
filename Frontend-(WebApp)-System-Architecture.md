@@ -67,7 +67,7 @@ The selected values will be transferred on the results page and remain filled in
 In addition to the location searchbar, the user can limit the search radius. For this purpose he/she can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
 
 
-## Algorithmen
+## Algorithms
 
 ### Autocomplete Location
 To provide the data for the autocomplete location component on the homepage, a script was written in python. This script generates a file containing the composite name (postal code, location name and state), location name, postal code, state, lat, lon and the rank. The rank is the area in square kilometer. The composite name is used for the auto-complete function. The script reads three files. The file 'postcode_placename_state.csv' contains the postal code, the location name and the state. This file is provided by https://www.suche-postleitzahl.org/downloads (zuordnung_plz_ort). The next file 'postcode_area.csv' contains the postal code and the area. It can be retrieved from https://www.suche-postleitzahl.org/plz-karte-erstellen (plz-5stellig-daten.csv). The last file 'postcode_lat_lon.csv' contains the postal code, lat and lon. This file is hosted by the project OpenGeoDB, which provides a database that contains the geocoordinates and postal codes. The file can be found here: http://www.fa-technik.adfc.de/code/opengeodb/PLZ.tab.
