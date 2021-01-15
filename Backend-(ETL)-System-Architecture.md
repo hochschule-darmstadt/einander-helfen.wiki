@@ -39,6 +39,10 @@ Another function is the ranking of the tags from the tag-ontology file. The task
 
 The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
 
+### Tag enhancement
+Inside the data_enhancement folder, an output folder gets created with a file called `new_tags_<page_name>.json` which lists all new found tags which are not yet in the tag ontology. Furthermore a `ranked_tags_<page_name>.json` file gets created with the ranked tag_ontology.
+
+
 ## Upload to an Elasticsearch index
 The first thing to check is whether the `posts` index exists. If this is the case, this index will be removed. This is done so that no remnants of the previous record exist. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`.
 
