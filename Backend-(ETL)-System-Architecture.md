@@ -35,11 +35,11 @@ The `default.py` execution scans the categories of the crawled data from ehrenam
 
 Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. 
 
-Another function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
-
 The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
 
 ### Tag enhancement
+A function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
+
 Inside the data_enhancement folder, an output folder gets created with a file called `new_tags_<page_name>.json` which lists all new found tags which are not yet in the tag ontology. Furthermore a `ranked_tags_<page_name>.json` file gets created with the ranked tag_ontology.
 
 
