@@ -6,7 +6,7 @@ The Elasticsearch instance for the einander-helfen project, is hosted under http
 
 ## Overview
 To populate the Elasticsearch index an ETL batch process has been implemented.
-* If data exists, the upload data for the Elasticsearch index gets composed from the backed up data
+* If data exists, the upload data for the Elasticsearch index gets composed from the backed up data, otherwise this step is left out
 * The webscrappers scrape the portals from where the data should be acquired
 * Then the crawled data gets processed
   * New tags are being searched in the newly acquired data. These tags can be used to expand the current tag ontology
@@ -89,5 +89,5 @@ the file from the older backup is instead chosen for upload. The difference in p
 If an older backup contains a file that is not present in the most recent data, it is added to the upload data.
 
 The data that got selected for the upload is saved in `data_management\upload` and can be read from there by the process for the upload to Elasticsearch.
-A logfile with the timestamp of the creation of the upload data composition can be found under `data_management\upload_data_origin.log`.
+A logfile with the timestamp of the creation of the upload data composition can be found under `logs\upload_data_origin.log`.
 In addition to the time of the creation, it also lists which backup each file is chosen from.
