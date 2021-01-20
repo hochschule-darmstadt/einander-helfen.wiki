@@ -6,11 +6,12 @@ The Elasticsearch instance for the einander-helfen project, is hosted under http
 
 ## Overview
 To populate the Elasticsearch index an ETL batch process has been implemented.
-* First a webscrapper scrapps the portals from where the data should be acquired (currently only ehrenamtsuche-hessen has been implemented)
+* If data exists, the upload data for the Elasticsearch index gets composed from the backed up data
+* The webscrappers scrape the portals from where the data should be acquired
 * Then the crawled data gets processed
   * New tags are being searched in the newly acquired data. These tags can be used to expand the current tag ontology
   * The tags then are being ranked according to their absolute (term) frequency
-* Finally the enhanced data gets inserted into the Elasticsearch index
+* A backup of the enhanced data is created
 
 This process is shown in the following BPMN diagram.
 ![ETL BPMN diagram](images/einanderhelfen_etl_bpmn.png)
@@ -74,3 +75,19 @@ In addition to the individual loggers, there are different levels associated wit
 * Exception - While strictly speaking not a different level, it is essentially an ERROR level message. This should be used whenever an exception is caught as it will store the stacktrace in the log file together with the exception.
 
 The writing of logfile and displaying of log messages is separated. Default behaviour is only messages with level INFO or above will get displayed to the default output while all messages of level DEBUG or above will be logged in the corresponding logfile.
+
+## Backup Strategy
+At the end of the enhancement process, a backup of the enhanced data for the scraping process is created in `data_management\backups` under the current date.
+The oldest backups are deleted, if the number of backups exceeds the limit set in `DataManager.py`.
+
+## Composing upload data for Elasticsearch
+For the composition of the upload, only data from `data_management\backups` is eligible. The data in the most recent backup as well as the number of older backups set in `DataManager.py` will be considered for upload.
+This limit of how many older backups should be considered applies to the following description, whenever older backups are mentioned.
+
+At first, the most recent upload data is considered for upload, but will be checked against the data present in older backups according to the values set in `DataManager.py`. If a file in the most recent backup has less than a certain percentage of posts of the files from an older backup,
+the file from the older backup is instead chosen for upload. The difference in posts at which the data of an older backup should be uploaded can be set in `DataManager.py`.
+If an older backup contains a file that is not present in the most recent data, it is added to the upload data.
+
+The data that got selected for the upload is saved in `data_management\upload` and can be read from there by the process for the upload to Elasticsearch.
+A logfile with the timestamp of the creation of the upload data composition can be found under `data_management\upload_data_origin.log`.
+In addition to the time of the creation, it also lists which backup each file is chosen from.
