@@ -54,4 +54,4 @@ $ cd <einander-helfen>/etl
 $ python3 -m unittest
 ```
 
-For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read. (The linked REAMD needs to be updated)
+For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read.
