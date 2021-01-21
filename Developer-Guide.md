@@ -12,7 +12,17 @@ The live system is available at [einander-helfen.org](https://einander-helfen.or
 
 
 # Tools
-[openartbrowser Tools](https://github.com/hochschule-darmstadt/openartbrowser/wiki/Developer-guide#tools)
+* Backend
+  * Elasticsearch
+  * Nginx
+* Backend (Batch)
+  * Python
+  * NodeJS
+* Frontend
+  * Vue + Vuetify
+  * Typescipt
+* CI/CD
+  * GitHub Actions
 
 
 
