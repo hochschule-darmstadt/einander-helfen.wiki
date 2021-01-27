@@ -47,6 +47,11 @@ The `lat_lon_enhancer.py` in `etl/data_enhancement/enhancement_location` is used
 The `lat_lon_enhancer.py` keeps track of previously looked up addresses by storing them as well as the search result in `etl/data_enhancement/enhancement_location/geocoder_lat_lon.csv`.
 Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv`.
 
+### Detection and removal of duplicates
+Duplicates are detected by comparing the title and description of posts. If a match is found, all duplicates of the posts are removed.
+
+`enhancement_exact_duplicates.py` in `etl/data_enhancement/enhancement_duplicates` contains the implementation of the detection and removal of duplicate posts. It uses the data within the `post_struct` section of the data instances as it doesn't contain HTML elements and therefore is unaffected by the visual representation of the data.
+
 ## Upload to an Elasticsearch index
 The first thing to check is whether the `posts` index exists. If this is the case, this index will be removed. This is done so that no remnants of the previous record exist. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`.
 
