@@ -45,7 +45,7 @@ Inside the data_enhancement folder, an output folder gets created with a file ca
 The `lat_lon_enhancer.py` in `etl/data_enhancement/enhancement_location` is used to look up missing latitude and longitude for a given address. The lookup is done via the geopy API.
 
 The `lat_lon_enhancer.py` keeps track of previously looked up addresses by storing them as well as the search result in `etl/data_enhancement/enhancement_location/geocoder_lat_lon.csv`.
-Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv`.
+Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv`. Running this enhancement step for the first time can take a while since geopy requires at least 1 second between each request.
 
 ### Detection and removal of duplicates
 Duplicates are detected by comparing the title and description of posts. If a match is found, all duplicates of the posts are removed.
