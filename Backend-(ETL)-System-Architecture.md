@@ -26,17 +26,15 @@ The scraping process for ehrenamtsuche-hessen takes about an hour, since a lot o
 
 
 ## Data enhancement
-`OUT OF DATE`
+The enhancement process consists of a general enhancement plan which contains enhancement steps that apply to the data from all scrapers, as well as enhancement plans which are specific to the data from individual crawlers.
 
-The first step of the enhancement process is to read the data from the extraction process and manipulate it.
+Both the general and individual enhancement plans are controlled via `etl/data_enhancement/enhance_data.py` and represented by individual functions. Examples for general enhancement is the removal of duplicates, an example for domain specific enhancement is the extraction of tags.
+Enhancement functionalities are functionally grouped into separate modules which provide the functionality which then is used by the enhancement plans. For example, `etl/data_enhancement/enhancement_location` contains all modules relating to enhancement of location data.
 
-Like the data_extraction process, every domain has its own data_enhancement instance, which enhances the crawled data specifically for each domain. A enhancement file for a new domain needs to be added to the data_enhancement/domain folder. The `default.py` does enhancements which can be applied to every domain like the tag_ontology related processing. 
+The first step of the enhancement process is to read the data from the extraction process. The general enhancement plan is then applied to the data, followed by the specific plan associated to the crawled domain.
+The enhanced data gets stored in `etl/data_enhancement/data`.
 
-The `default.py` execution scans the categories of the crawled data from ehrenamtsuche-hessen and writes those possible new values to a file in the output directory, which are not yet stored in the tag ontology. This needs to be extended for every new domain.
-
-Currently, the data enhancement process fixes the hyperlinks of the organisations and adds a placeholder for the map address which is to be generated from the OpenStreetMap API. This was not needed right now, since the lat and lon of the job offers are already scraped from ehrenamtsuche-hessen. 
-
-The modified data of the enhancement process is also stored in its own data folder with the scraper name as a file name in the JSON format.
+The following is a selection of enhancement steps:
 
 ### Tag enhancement
 A function is the ranking of the tags from the tag-ontology file. The task section of the crawled data is scanned and the occurences (term frequencies) of each tag in each post are accumulated which results in the rankings based on occurences for tags.
