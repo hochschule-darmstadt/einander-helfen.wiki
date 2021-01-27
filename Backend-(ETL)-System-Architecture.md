@@ -41,6 +41,11 @@ A function is the ranking of the tags from the tag-ontology file. The task secti
 
 Inside the data_enhancement folder, an output folder gets created with a file called `new_tags_<page_name>.json` which lists all new found tags which are not yet in the tag ontology. Furthermore a `ranked_tags_<page_name>.json` file gets created with the ranked tag_ontology.
 
+### Enhancement of geolocation
+The `lat_lon_enhancer.py` in `etl/data_enhancement/enhancement_location` is used to look up missing latitude and longitude for a given address. The lookup is done via the geopy API.
+
+The `lat_lon_enhancer.py` keeps track of previously looked up addresses by storing them as well as the search result in `etl/data_enhancement/enhancement_location/geocoder_lat_lon.csv`.
+Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv`.
 
 ## Upload to an Elasticsearch index
 The first thing to check is whether the `posts` index exists. If this is the case, this index will be removed. This is done so that no remnants of the previous record exist. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`.
