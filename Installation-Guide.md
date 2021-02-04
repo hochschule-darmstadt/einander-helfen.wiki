@@ -1,7 +1,10 @@
 # Installation Guide
+- [Frontend](#frontend)
+- [Backend (ETL Process)](#backend-etl-process)
 
 
-## Frontend
+
+# Frontend
 
 _For development and building you need to have [nodejs and npm](https://nodejs.org/en/) installed on your machine._
 
@@ -28,7 +31,7 @@ $ npm run build
 
 
 
-## Backend (ETL Process)
+# Backend (ETL Process)
 
 _To run the ETL process you need to have [python3 and pip3](https://www.python.org/downloads/) installed._
 
