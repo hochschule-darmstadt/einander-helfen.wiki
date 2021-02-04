@@ -59,6 +59,11 @@ Autocompletion starts when at least two characters are present in the searchbar 
 
 There are future plans to integrate the term frequency of words in posts into the ranking process of autocompleted items. This will likely be done via the "occurences" field from the tags-einander-helfen.csv provided by the ETL process from backend site.
 
+### Area select component
+This component lets the user switch between looking for national (Germany) and international posts. By default "Deutschland" (Germany) is selected. 
+In this setting the location input asks for cities and/or german postal codes and tries to autocomplete to that once the user starts typing. 
+Selecting "International" in the area select dropdown menu slightly changes the UI. The hint text in the location component switches from "Ort oder PLZ" (location or postal code) to "Land" (country). The radius component becomes disabled and is grayed out. If the user starts typing into the location component now it tries to autocomplete to a country.
+
 ### Autocomplete location component
 The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the location inputfield, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user gets an overview of ten different sorted results in the dropdown list. With each character or number, the autocomplete is more precisely tailored to the users needs. The user can select one of the results with the mouse or alternatively by pressing 'enter'. After the user presses 'enter' again the search starts and redirects the user to the resultpage. 
 
