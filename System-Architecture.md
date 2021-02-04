@@ -4,7 +4,7 @@
     * [Example](#example)
 - [Detailed System Architecture](#detailed-system-architecture)
   * [Frontend System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Frontend-(WebApp)-System-Architecture)
-  * [Backend System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Backend-(ETL)-System-Architecture)
+  * [Backend System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend)
 
 
 
