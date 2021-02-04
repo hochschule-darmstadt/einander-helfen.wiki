@@ -3,9 +3,8 @@ Welcome to the einander-helfen wiki.
 
 
 # Content
-
-[**System Architecture**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture)
-
-[**Installation Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Installation-Guide)
-
-[**Developer Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Developer-Guide)
+- [System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture)
+  * [System Architecture - Backend](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend)
+  * [System Architecture - Frontend](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend)
+- [Installation Guide](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Installation-Guide)
+- [Developer Guide](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Developer-Guide)
