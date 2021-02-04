@@ -13,11 +13,12 @@ The following pages are implemented:
 * Privacy
 
 ### Home
-![Home](images/Home.png)
+![home](https://user-images.githubusercontent.com/73997608/106878905-cd684b00-66da-11eb-98e4-608d6b553ac7.png)
 
 The default entrypoint of the application.
-The main feature is the search input group. It consists of four elements:
+The main feature is the search input group. It consists of five elements:
 * [Searchbar](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#searchbar-component): Here the user can hint for tags from an onthology or insert custom text to search for.
+* Area-Select-Dropdown: This dropdown allows the user to switch between looking for national (Germany) or international posts
 * [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#autocomplete-location-component): This field tries to autocomplete the input to a german postal code and city combination for geo queries
 * [Radius-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#radius-component): Here the user can set a radius to search around the selected location
 * Search-Button: With this button the search is being started. It redirects the user to the resultpage.
@@ -25,9 +26,9 @@ The main feature is the search input group. It consists of four elements:
 The header is placed on the top of the page. It contains the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. Every card represents one category. They are clickable and can be used for searching the shown tag.
 
 ### ResultPage
-![ResultPage](images/ResultPage.png)
+![result_page](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
 
-This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is on the top, the postings are below.
+This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is hidden by default and can be toggled via the "Karte anzeigen/Karte ausblenden"-button. If shown, the map is on top, the postings are below.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
 To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [Elasticsearch](https://www.elastic.co/elasticsearch/) index and receives the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
 
