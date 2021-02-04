@@ -29,6 +29,15 @@ All emitted assets are then to be found in the `/app/dist` directory.
 $ npm run build
 ```
 
+The cities, their postcodes and their sizes may change over time.
+The `csv` file can be updated with a python script.
+This will overwrite the file `<einander-helfen>/app/src/resources/locations/plz_ort_state_lat_lon_rank.csv`.
+
+```
+$ cd <einander-helfen>/app/src/resources/locations
+$ python3 latloncitysize_enrichment.py
+```
+
 
 
 # Backend (ETL Process)
