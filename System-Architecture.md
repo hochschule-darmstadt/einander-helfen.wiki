@@ -1,16 +1,15 @@
-![System Architecture](images/Diagram.png)
-
-
-
-# Detailed System Architecture
-
-[**Frontend System Architecture**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Frontend-(WebApp)-System-Architecture)
-
-[**Backend System Architecture**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Backend-(ETL)-System-Architecture)
+# System Architecture
+- [General System Architecture](#general-system-architecture)
+  * [Data Model](#data-model)
+    * [Example](#example)
+- [Detailed System Architecture](#detailed-system-architecture)
+  * [Frontend System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Frontend-(WebApp)-System-Architecture)
+  * [Backend System Architecture](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Backend-(ETL)-System-Architecture)
 
 
 
 # General System Architecture
+![System Architecture](images/Diagram.png)
 
 ## Data Model
 The following shows the data model, which is available in elasticsearch and is used for the communication between the frontend and the backend.
@@ -147,3 +146,11 @@ Post(JSON Object)
 ```
 
 </details>
+
+
+
+# Detailed System Architecture
+
+[**Frontend System Architecture**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Frontend-(WebApp)-System-Architecture)
+
+[**Backend System Architecture**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Backend-(ETL)-System-Architecture)
