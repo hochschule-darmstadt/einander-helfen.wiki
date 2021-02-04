@@ -1,3 +1,12 @@
+# Developer Guide
+- [Development Workflow](#development-workflow)
+  * [Branch Naming Conventions](#branch-naming-conventions)
+- [Tools](#tools)
+- [Configure a cron job](#configure-a-cron-job)
+- [Naming conventions for the backend](#naming-conventions-for-the-backend)
+
+
+
 # Development Workflow
 [openartbrowser Development Workflow](https://github.com/hochschule-darmstadt/openartbrowser/wiki/Developer-guide#development-workflow)
 
