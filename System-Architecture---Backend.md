@@ -1,3 +1,19 @@
+# System Architecture - Backend
+- [ETL (Extract/Transform/Load)](#etl--extract-transform-load-)
+  * [Overview](#overview)
+  * [Data extraction](#data-extraction)
+  * [Data enhancement](#data-enhancement)
+    + [Tag enhancement](#tag-enhancement)
+    + [Enhancement of geolocation](#enhancement-of-geolocation)
+    + [Detection and removal of duplicates](#detection-and-removal-of-duplicates)
+  * [Upload to an Elasticsearch index](#upload-to-an-elasticsearch-index)
+  * [Automatic Cron Job Execution](#automatic-cron-job-execution)
+  * [Logging](#logging)
+  * [Backup Strategy](#backup-strategy)
+  * [Composing upload data for Elasticsearch](#composing-upload-data-for-elasticsearch)
+
+
+
 # ETL (Extract/Transform/Load)
 Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be constructed.
 
