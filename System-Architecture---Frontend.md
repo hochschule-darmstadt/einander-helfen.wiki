@@ -18,15 +18,17 @@ The following pages are implemented:
 The default entrypoint of the application.
 The main feature is the search input group. It consists of five elements:
 * [Searchbar](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#searchbar-component): Here the user can hint for tags from an onthology or insert custom text to search for.
-* Area-Select-Dropdown: This dropdown allows the user to switch between looking for national (Germany) or international posts
-* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#autocomplete-location-component): This field tries to autocomplete the input to a german postal code and city combination for geo queries
-* [Radius-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#radius-component): Here the user can set a radius to search around the selected location
+* [Area-Select-Dropdown]: This dropdown allows the user to switch between looking for national (Germany) or international posts
+* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#autocomplete-location-component): This field tries to autocomplete the input to a german postal code and city combination or, if interntational is selected, to a country name for geo queries
+* [Radius-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#radius-component): Here the user can set a radius to search around the selected location
 * Search-Button: With this button the search is being started. It redirects the user to the resultpage.
 
 The header is placed on the top of the page. It contains the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. Every card represents one category. They are clickable and can be used for searching the shown tag.
 
 ### ResultPage
 ![result_page](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
+
+
 
 This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is hidden by default and can be toggled via the "Karte anzeigen/Karte ausblenden"-button. If shown, the map is on top, the postings are below.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
