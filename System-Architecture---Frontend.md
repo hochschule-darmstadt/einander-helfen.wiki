@@ -13,7 +13,7 @@ The following pages are implemented:
 * Privacy
 
 ### Home
-![home](https://user-images.githubusercontent.com/73997608/106878905-cd684b00-66da-11eb-98e4-608d6b553ac7.png)
+![Home](https://user-images.githubusercontent.com/73997608/106878905-cd684b00-66da-11eb-98e4-608d6b553ac7.png)
 
 The default entrypoint of the application.
 The main feature is the search input group. It consists of five elements:
@@ -26,11 +26,13 @@ The main feature is the search input group. It consists of five elements:
 The header is placed on the top of the page. It contains the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. Every card represents one category. They are clickable and can be used for searching the shown tag.
 
 ### ResultPage
-![result_page](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
+![Result Page in desktop view](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
+![ResultPage in mobil view](/images/ResultPageMobil.png)
 
 
 
-This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. On mobile devices the map is hidden by default and can be toggled via the "Karte anzeigen/Karte ausblenden"-button. If shown, the map is on top, the postings are below.
+
+This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. When a post is selected the detail view of the post will be shown on the right side instead of the map. On mobile devices the map is hidden by default and can be toggled via the "Karte anzeigen/Karte ausblenden"-button. If shown, the map is on top, the postings are below. When a post is selected the detail view will be shown below the selected post and the map can be shown on the top at the same time.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
 To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [Elasticsearch](https://www.elastic.co/elasticsearch/) index and receives the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
 
@@ -61,18 +63,18 @@ Autocompletion starts when at least two characters are present in the searchbar 
 
 There are future plans to integrate the term frequency of words in posts into the ranking process of autocompleted items. This will likely be done via the "occurences" field from the tags-einander-helfen.csv provided by the ETL process from backend site.
 
-### Area select component
+### AreaSelect component
 This component lets the user switch between looking for national (Germany) and international posts. By default "Deutschland" (Germany) is selected. 
 In this setting the location input asks for cities and/or german postal codes and tries to autocomplete to that once the user starts typing. 
-Selecting "International" in the area select dropdown menu slightly changes the UI. The hint text in the location component switches from "Ort oder PLZ" (location or postal code) to "Land" (country). The radius component becomes disabled and is grayed out. If the user starts typing into the location component now it tries to autocomplete to a country.
+Selecting "International" in the AreaSelect dropdown menu slightly changes the UI. The hint text in the location component switches from "Ort oder PLZ" (location or postal code) to "Land" (country). If the location component already contains an input while switching area select, the text will be deleted. The radius component becomes disabled and will be reset to "Überall". If the user starts typing into the location component now it tries to autocomplete to a country.
 
-### Autocomplete location component
+### LocationSearchBar component
 The component is based on a location service. At the beginning the generated csv file (as in 'Backend autocomplete location') is loaded. On the frontend side, the custom component uses an autocomplete component. When the user clicks on the location inputfield, no locations are displayed. Entering at least one character or number starts the autocomplete process. The user gets an overview of ten different sorted results in the dropdown list. With each character or number, the autocomplete is more precisely tailored to the users needs. The user can select one of the results with the mouse or alternatively by pressing 'enter'. After the user presses 'enter' again the search starts and redirects the user to the resultpage. 
 
 The selected values will be transferred on the results page and remain filled in. It is not possible to select a free text. If free text is entered and the component loses focus, the value is deleted. The selection of items depends on the postal code, the name, or a combination of both, starting with the postal code. Only ten of the selected items are displayed in the drop-down menu. The items are sorted according to their rank. The ten highest ranks are displayed. Since the same city may be displayed more than once, because it may have several postal codes, only five of the same city are displayed. If there are no five results due to this diversity, the results are filled up with the discarded values. 
 
 ### Radius component
-In addition to the location searchbar, the user can limit the search radius. For this purpose he/she can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
+In addition to the LocationSearchbar, the user can limit the search radius. For this purpose he/she can use the radius component. This is implemented as a dropdown list. The user can limit his radius to '5 km', '10 km', '25 km', '50 km' or 'Überall'. The default value is 'Überall'. 
 
 
 ## Algorithms
