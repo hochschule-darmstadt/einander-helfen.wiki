@@ -19,7 +19,7 @@ The default entrypoint of the application.
 The main feature is the search input group. It consists of five elements:
 * [Searchbar](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#searchbar-component): Here the user can hint for tags from an onthology or insert custom text to search for.
 * [Area-Select-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#areaselect-component): This dropdown allows the user to switch between looking for national (Germany) or international posts
-* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#locationsearchbar-component): This field tries to autocomplete the input to a german postal code and city combination or, if interntational is selected, to a country name for geo queries
+* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#locationsearchbar-component): This field tries to autocomplete the input to a german postal code and city combination or, if interntational is selected, to a country name for geo queries
 * [Radius-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#radius-component): Here the user can set a radius to search around the selected location
 * Search-Button: With this button the search is being started. It redirects the user to the resultpage.
 
