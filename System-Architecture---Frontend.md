@@ -18,9 +18,9 @@ The following pages are implemented:
 The default entrypoint of the application.
 The main feature is the search input group. It consists of five elements:
 * [Searchbar](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#searchbar-component): Here the user can hint for tags from an onthology or insert custom text to search for.
-* [Area-Select-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#areaselect-component): This dropdown allows the user to switch between looking for national (Germany) or international posts
-* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#locationsearchbar-component): This field tries to autocomplete the input to a german postal code and city combination or, if international is selected (in the Area-Select-Dropdown), to a country name for geo queries
-* [Radius-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#radius-component): Here the user can set a radius to search around the selected location
+* [Area-Select-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#areaselect-component): This dropdown allows the user to switch between looking for national (Germany) or international posts.
+* [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#locationsearchbar-component): This field tries to autocomplete the input to a german postal code and city combination if 'Deutschland' is selected in the Area-Select-Dropdown. If 'International' is selected, the autocomplete attempts to fill in a country name for geo queries.
+* [Radius-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#radius-component): Here the user can set a radius to search around the selected location.
 * Search-Button: With this button the search is being started. It redirects the user to the resultpage.
 
 The header is placed on the top of the page. It contains the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. Every card represents one category. They are clickable and can be used for searching the shown tag.
@@ -32,7 +32,7 @@ The header is placed on the top of the page. It contains the logo from einander-
 
 
 
-This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. When a post is selected the detail view of the post will be shown on the right side instead of the map. On the desktop version you can toggle with the "Karte" or the "Details" button between the map and the details of the post. If a post has no geolocation, the button "Karte" will be greyed out and disabled. If you hover over the grey button, a tooltip will be displayed. The displayed text is 'Der Pin für dieses Angebot kann auf der Karte nicht angezeigt werden, da keine Geodaten hinterlegt sind.', so the user will be informed why he cannot click on the button.
+This is the main page of the application. It consists of three sections. On desktop devices there is a list of found postings on the left and a map with the locations of this postings on the right. When a post is selected the detail view of the post will be shown on the right side instead of the map. On the desktop version you can toggle between the map and the details of a post with the "Karte" and the "Details" button. If a post has no geolocation, the button "Karte" will be greyed out and disabled. If you hover over the grey button, a tooltip will be displayed. The displayed text is 'Der Pin für dieses Angebot kann auf der Karte nicht angezeigt werden, da keine Geodaten hinterlegt sind.', so the user will be informed why he cannot click on the button.
 On mobile devices the map is hidden by default and can be toggled via the "Karte anzeigen/Karte ausblenden"-button. If shown, the map is on top, the postings are below. When a post is selected the detail view will be shown below the selected post and the map can be shown on the top at the same time.
 A toolbar with the input field from the homepage is on the top of the page enabling the user to change his search criteria.
 To load the results dynamically the client sends an [ajax request](https://developer.mozilla.org/en-US/docs/Web/Guide/AJAX/Getting_Started) to an [Elasticsearch](https://www.elastic.co/elasticsearch/) index and receives the postings from there ([see data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model)). The results are being paginated (10 per page) and loaded in chunks of 100 to be able to display more markers on the map at the same time.
@@ -40,7 +40,7 @@ To load the results dynamically the client sends an [ajax request](https://devel
 The map view shows the location of the loaded posts. You can hover every pin to see the title of the corresponding post. The detail view shows all information of a post. The displayed data matches the [data model](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture/#data-model).
 
 ### About Us
-A page that displays information about the use and background of the project. You can also see which providers are currently covered.
+A page that displays information about the use and background of the project where you can also see which providers are currently covered.
 
 ### Imprint
 A page where legal texts are shown. [e-recht24](https://www.e-recht24.de/) was used to create the page.
