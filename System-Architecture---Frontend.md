@@ -27,7 +27,7 @@ The header is placed on the top of the page. It contains the logo from einander-
 
 ### ResultPage
 ![Result Page in desktop view](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
-![ResultPage in mobil view](/images/ResultPageMobil.png)
+![ResultPage in mobil view](images/ResultPageMobil.png)
 
 
 
