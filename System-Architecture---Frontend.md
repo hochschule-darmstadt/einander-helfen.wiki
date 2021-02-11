@@ -1,3 +1,21 @@
+# System Architecture - Frontend
+- [WebApp](#webapp)
+  * [Pages](#pages)
+    + [Home](#home)
+    + [ResultPage](#resultpage)
+    + [About Us](#about-us)
+    + [Imprint](#imprint)
+    + [Privacy](#privacy)
+  * [Components](#components)
+    + [Searchbar component](#searchbar-component)
+    + [AreaSelect component](#areaselect-component)
+    + [LocationSearchBar component](#locationsearchbar-component)
+    + [Radius component](#radius-component)
+  * [Algorithms](#algorithms)
+    + [Autocomplete Location](#autocomplete-location)
+
+
+
 # WebApp
 The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
 
