@@ -4,3 +4,4 @@
   * [**System Architecture - Frontend**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend)
 - [**Installation Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Installation-Guide)
 - [**Developer Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Developer-Guide)
+- [**Coding Conventions**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Coding-Conventions)
