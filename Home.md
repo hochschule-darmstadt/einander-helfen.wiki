@@ -9,3 +9,4 @@ Welcome to the einander-helfen wiki.
 - [Installation Guide](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Installation-Guide)
 - [Developer Guide](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Developer-Guide)
 - [Coding Conventions](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Coding-Conventions)
+  * [TypeScript](https://github.com/hochschule-darmstadt/einander-helfen/wiki/TypeScript)
