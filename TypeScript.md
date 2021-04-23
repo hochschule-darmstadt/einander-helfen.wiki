@@ -36,7 +36,7 @@ If there are no parameters and/or return values, these points can be left out.
 * @param {string} text: This is the text you want to have "Simon says" added to. Should not be null.
 * @return {string}: Given text starting with "Simon says".
 **/
-simonSays(string: text): string {
+simonSays(text: string): string {
     return "Simon says " + text;
 }
 ```
