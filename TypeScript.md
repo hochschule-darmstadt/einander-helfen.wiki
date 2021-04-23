@@ -1,6 +1,9 @@
 # Classes
 ## Complexity
+To reduce the complexity of classes avoid monster classes that have hundreds of functionalities. A class should follow the _Single Responsibility principle_ with a small set of functionalities. Split classes to reduce the size.
+
 ## Documentation
+Every class must have a doc comment that contains a small description about what the class is doing.
 
 # Functions
 ## Complexity
