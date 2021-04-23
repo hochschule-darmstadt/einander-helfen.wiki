@@ -35,7 +35,7 @@ A function should only do one thing. If your function does multiple things you s
 
 **Bad**
 ```ts
-averageBodyHeight(heights: number[]): number {}
+averageBodyHeight(heights: number[]): number {
    let heightSum = 0;
    for (height in heights) {
       heightSum += height;
@@ -62,14 +62,93 @@ sumHeights(heights: number[]) number {
 ### 2. Self-explanatory function names
 Function names should say what they do.
 
+**Bad**
+```ts
+abc(heights: number[]): number {...}
+```
+
+**Good**
+```ts
+averageBodyHeight(heights: number[]): number {...}
+```
+
 ### 3. No flags as function parameters
 Instead of using a flag to decide what the function shell do, create a new function for each functionality.
+
+**Bad**
+```ts
+createFile(name: string, temp: boolean) {
+   if (temp) {
+     fs.create(`./temp/${name}`);
+   } else {
+     fs.create(name);
+   }
+}
+```
+
+**Good**
+```ts
+createTempFile(name: string) {
+   createFile(`./temp/${name}`);
+}
+
+createFile(name: string) {
+   fs.create(name);
+}
+```
 
 ### 4. Encapsulate conditionals
 Create a new function to calculate conditionals instead of doing it directly.
 
+**Bad**
+```ts
+buyEggs(eggsLeft: number, bakeCake: boolean): void {
+   if(eggsLeft < 2 && workDay) {
+      ...
+   }
+} 
+```
+
+**Good**
+```ts
+buyEggs(eggsLeft: number, bakeCake: boolean): void {
+   if(eggsNeeded(eggsLeft, bakeCake) {
+      ...
+   }
+} 
+
+eggsNeeded(eggsLeft: number, bakeCake: boolean) {
+   return eggsLeft < 2 && nakeCake;
+}
+```
+
 ### 5. Avoid negative contitionals
 Conditional functions should allways be positive. To get a negative condition use the logical NOT(!) operator.
+**Bad**
+```ts
+buyEggs(eggsLeft: number, bakeCake: boolean): void {
+   if(eggsNotNeeded(eggsLeft, bakeCake) {
+      conolse.log("Eggs not needed");
+   }
+} 
+
+eggsNotNeeded(eggsLeft: number, bakeCake: boolean) {
+   return eggsLeft < 2 && bakeCake;
+}
+```
+
+**Good**
+```ts
+buyEggs(eggsLeft: number, bakeCake: boolean): void {
+   if(!eggsNeeded(eggsLeft, bakeCake) {
+      conolse.log("Eggs not needed");
+   }
+} 
+
+eggsNeeded(eggsLeft: number, bakeCake: boolean) {
+   return eggsLeft < 2 && bakeCake;
+}
+```
 
 ### 6. Avoid redundant or dead code
 If a functionality was replaced or is not needed anymore make sure to remove it from the code. 
@@ -95,8 +174,75 @@ simonSays(text: string): string {
 ## Getters and setters
 To access and modify members of a class create getters and setters.
 
+**Bad**
+
+```ts
+class BankAccount {
+   private accountBalance: number = 0;
+
+   logBalance() void {
+      console.log(balance);
+   }
+}
+```
+
+**Good**
+```ts
+class BankAccount {
+   private accountBalance: number = 0;
+
+   get balance(): number {
+     return this.accountBalance;
+   }
+
+   set balance(value: number) {
+     this.accountBalance = value;
+   }
+
+   logBalance() void {
+      console.log(balance);
+   }
+}
+```
+
 ## Use private/protected
 Members without a modifier get the default `public` and can be accessed from every part of the program. However if a member should only be accessible inside of the class use the `private` modifier. Use `protected` if derived classes should be able to access the member, too.
 
+**Bad**
+```ts
+class Animal {
+   name: string;
+   constructor(theName: string) {
+     this.name = theName;
+   }
+}
+```
+```ts
+**Good**
+class Animal {
+   private name: string;
+   constructor(theName: string) {
+     this.name = theName;
+   }
+}
+```
+
 ## Ensure immutability
 If a class member should not be modified use `readonly` to make it immutable.
+
+**Bad**
+```ts
+class Employee {
+   empCode: number;
+   empName: string;
+   ...
+}
+```
+**Good**
+```ts
+class Employee {
+   readonly empCode: number;
+   empName: string;
+   ...
+}
+```
