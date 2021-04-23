@@ -3,13 +3,61 @@
 To reduce the complexity of classes avoid monster classes that have hundreds of functionalities. A class should follow the _Single Responsibility principle_ with a small set of functionalities. Split classes to reduce the size.
 
 ## Documentation
-Every class must have a doc comment that contains a small description about what the class is doing.
+Every class must have a doc comment that contains a small description about what the class is doing. Avoid unnecessary texts like "This class..." to keep a minimalist but sufficient documentation.
+
+**Bad**
+```ts
+/**
+* This class prints out a conversation between Simon and Anna.
+*/
+class FriendlyConversation {
+   simonSays(text: string): string {}
+   annaAnswers(reponse: string): string {}
+}
+```
+
+**Good**
+```ts
+/**
+* Prints out a conversation between Simon and Anna.
+*/
+class FriendlyConversation {
+   simonSays(text: string): string {}
+   annaAnswers(reponse: string): string {}
+}
+```
 
 # Functions
 ## Complexity
 To reduce the complexity of functions follow these rules:
 ### 1. Only one functionality
 A function should only do one thing. If your function does multiple things you should isolate every functionality into a new function.
+
+**Bad**
+```ts
+averageBodyHeight(heights: number[]): number {}
+   let heightSum = 0;
+   for (height in heights) {
+      heightSum += height;
+   }
+   return heightSum/heights.length;
+} 
+```
+
+**Good**
+```ts
+averageBodyHeight(heights: number[]): number {
+   let sum = sumHeights(heights);
+   return sum/heights.length;
+}
+sumHeights(heights: number[]) number {
+   let sum = 0;
+   for (height in heights) {
+      heightSum += height;
+   }
+   return sum;
+}
+```
 
 ### 2. Self-explanatory function names
 Function names should say what they do.
