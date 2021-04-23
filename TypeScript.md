@@ -43,3 +43,12 @@ simonSays(text: string): string {
     return "Simon says " + text;
 }
 ```
+# Objects and Data Structures
+## Getters and setters
+To access and modify members of a class create getters and setters.
+
+## Use private/protected
+Members without a modifier get the default `public` and can be accessed from every part of the program. However if a member should only be accessible inside of the class use the `private` modifier. Use `protected` if derived classes should be able to access the member, too.
+
+## Ensure immutability
+If a class member should not be modified use `readonly` to make it immutable.
