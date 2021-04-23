@@ -1,12 +1,10 @@
-# General
-
-## Language
+# Language
 The working language of this project is englisch. Make sure to only use english comments, variable names, function names etc.
 
-## Naming Conventions
+# Naming Conventions
 The choice of the names of classes, components, variables, IDs, CSS classes etc. must conform to the following rules:
 
-### 1. Camel case
+## 1. Camel case
 Use the camel case format, starting with a lowercase letter. 
 
 **Special cases:**
@@ -45,7 +43,7 @@ class FriendlyConversation {
    font-family: Comic Sans;
 }
 ```
-### 2. Self-explanatory
+## 2. Self-explanatory
 Choose a name that is self-explanatory so you immediately know what it stands for.
 
 **Bad**
@@ -74,7 +72,7 @@ class FriendlyConversation {
    font-family: Comic Sans;
 }
 ```
-### 3. Minimalist
+## 3. Minimalist
 Avoid redundancies or unnecessary extensions that are obvious or don't add any meaning.
 
 **Bad**
