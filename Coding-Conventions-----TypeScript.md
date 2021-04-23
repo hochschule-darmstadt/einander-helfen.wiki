@@ -1,9 +1,7 @@
-# TypeScript
-
-## Functions
-### Complexity
-### 
-### Documentation
+# Functions
+## Complexity
+## 
+## Documentation
 Comment each function above its declaration with a description of what the function does, its parameters and its return value. Make a minimalist, but sufficient description without using redundant phrasing like e.g. "This function does..." etc.
 
 The first line of the comment is the description of the whole function, next is the parameters with the type, name and short description of each parameter; a new line for each parameter. Also take notes on whether a parameter can be null and what happens if it is null, or if a parameter should not be null. Lastly put the return value with its type and a short description. 
