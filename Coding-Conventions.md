@@ -105,4 +105,6 @@ class FriendlyConversation {
 # Documentation
 A self-explanatory code with a low complexity is able to reduce the amount of comments that are needed to explain the code. In some cases it's not possible to avoid complex codes. Use comments to describe difficult matters and to increase readability.
 
+Never create a Pull Request with TODOs in the code! Take care of your TODO before creating a Pull Request or create a new issue and delete the comment from the code.
+
 Further information about documentation can be found in the subsections of this page.
