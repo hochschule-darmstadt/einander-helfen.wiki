@@ -1,6 +1,29 @@
+# Classes
+## Complexity
+## Documentation
+
 # Functions
 ## Complexity
-## 
+To reduce the complexity of functions follow these rules:
+### 1. Only one functionality
+A function should only do one thing. If your function does multiple things you should isolate every functionality into a new function.
+
+### 2. Self-explanatory function names
+Function names should say what they do.
+
+### 3. No flags as function parameters
+Instead of using a flag to decide what the function shell do, create a new function for each functionality.
+
+### 4. Encapsulate conditionals
+Create a new function to calculate conditionals instead of doing it directly.
+
+### 5. Avoid negative contitionals
+Conditional functions should allways be positive. To get a negative condition use the logical NOT(!) operator.
+
+### 6. Avoid redundant or dead code
+If a functionality was replaced or is not needed anymore make sure to remove it from the code. 
+Before adding a new function make sure there is not already a function doing it. 
+
 ## Documentation
 Comment each function above its declaration with a description of what the function does, its parameters and its return value. Make a minimalist, but sufficient description without using redundant phrasing like e.g. "This function does..." etc.
 
