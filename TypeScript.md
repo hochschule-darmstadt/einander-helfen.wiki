@@ -73,7 +73,7 @@ averageBodyHeight(heights: number[]): number {...}
 ```
 
 ### 3. No flags as function parameters
-Instead of using a flag to decide what the function shell do, create a new function for each functionality.
+Instead of using a flag to decide what the function shall do, create a new function for each functionality.
 
 **Bad**
 ```ts
