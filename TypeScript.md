@@ -123,7 +123,8 @@ eggsNeeded(eggsLeft: number, bakeCake: boolean) {
 ```
 
 ### 5. Avoid negative contitionals
-Conditional functions should allways be positive. To get a negative condition use the logical NOT(!) operator.
+Conditional functions should always be positive. To get a negative condition use the logical NOT(!) operator.
+
 **Bad**
 ```ts
 buyEggs(eggsLeft: number, bakeCake: boolean): void {
