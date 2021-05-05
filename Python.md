@@ -1,6 +1,6 @@
 # General Information
 
-When writing Python code, the Python Enhancement Proposals Style Guide (PEP 8) should be followed, focusing on the aspects described below. Details and best practices can be found in the official PEP 8 Document: https://www.python.org/dev/peps/pep-0008/.
+When writing Python code, the Python Enhancement Proposals Style Guide (PEP 8) should be followed, focusing on the aspects described below. Details and best practices can be found in the official [PEP 8 Document](https://www.python.org/dev/peps/pep-0008/).
 
 Regarding the use of coding conventions, we are following the advice given in the introductory sections of said document:
 
