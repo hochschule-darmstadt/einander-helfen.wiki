@@ -11,3 +11,4 @@ Welcome to the einander-helfen wiki.
 - [Coding Conventions](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Coding-Conventions)
   * [TypeScript](https://github.com/hochschule-darmstadt/einander-helfen/wiki/TypeScript)
   * [Vue/Vuetify](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Vue-Vuetify)
+  * [Python](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Python)
