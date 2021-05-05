@@ -1,7 +1,9 @@
 # Language
-The working language of this project is englisch. Make sure to only use english comments, variable names, function names etc.
+The working language of this project is english. Make sure to only use english comments, variable names, function names etc.
 
 # Naming Conventions
+*(For backend naming conventions, refer to the [Python subpage](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Python) instead.)*
+
 The choice of the names of classes, components, variables, IDs, CSS classes etc. must conform to the following rules:
 
 ## 1. Camel case
