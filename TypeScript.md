@@ -1,3 +1,11 @@
+# General Information
+
+Regarding the use of coding conventions, we suggest following this advice:
+
+> A style guide is about consistency. Consistency with this style guide is important. Consistency within a project is more important. Consistency within one module or function is the most important.
+
+> However, know when to be inconsistent -- sometimes style guide recommendations just aren't applicable. When in doubt, use your best judgment. Look at other examples and decide what looks best.
+
 # Classes
 ## Complexity
 To reduce the complexity of classes avoid monster classes that have hundreds of functionalities. A class should follow the _Single Responsibility principle_ with a small set of functionalities. Split classes to reduce the size.
