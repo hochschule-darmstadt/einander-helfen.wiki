@@ -1,3 +1,10 @@
+- [Language](#language)
+- [Naming Conventions](#naming-conventions)
+  * [1. Camel case](#1-camel-case)
+  * [2. Self-explanatory](#2-self-explanatory)
+  * [3. Minimalist](#3-minimalist)
+- [Documentation](#documentation)
+
 # Language
 The working language of this project is english. Make sure to only use english comments, variable names, function names etc.
 
