@@ -1,3 +1,12 @@
+- [General Information](#general-information)
+- [Formatting](#formatting)
+- [Comments](#comments)
+  * [Documentation Strings](#documentation-strings)
+  * [Best Practices](#best-practices)
+- [Naming Conventions](#naming-conventions)
+  * [Classes](#classes)
+  * [Variables and Functions/Methods](#variables-and-functions-methods)
+
 # General Information
 
 When writing Python code, the Python Enhancement Proposals Style Guide (PEP 8) should be followed, focusing on the aspects described below. Details and best practices can be found in the official [PEP 8 Document](https://www.python.org/dev/peps/pep-0008/).
