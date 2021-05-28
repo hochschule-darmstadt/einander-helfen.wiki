@@ -1,3 +1,6 @@
+- [Components](#components)
+- [Styling conventions](#styling-conventions)
+
 # Components
 Comment each component at the top of the file. Give a precise description of what the component contains, what it does and where it can be found on the website.
 
