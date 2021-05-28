@@ -1,3 +1,20 @@
+- [General Information](#general-information)
+- [Classes](#classes)
+  * [Complexity](#complexity)
+  * [Documentation](#documentation)
+- [Functions](#functions)
+  * [Complexity](#complexity-1)
+    + [1. Only one functionality](#1-only-one-functionality)
+    + [2. Self-explanatory function names](#2-self-explanatory-function-names)
+    + [3. No flags as function parameters](#3-no-flags-as-function-parameters)
+    + [4. Encapsulate conditionals](#4-encapsulate-conditionals)
+    + [5. Avoid negative contitionals](#5-avoid-negative-contitionals)
+    + [6. Avoid redundant or dead code](#6-avoid-redundant-or-dead-code)
+  * [Documentation](#documentation-1)
+- [Objects and Data Structures](#objects-and-data-structures)
+  * [Getters and setters](#getters-and-setters)
+  * [Use private/protected](#use-private-protected)
+  * [Ensure immutability](#ensure-immutability)
 # General Information
 
 Regarding the use of coding conventions, we suggest following this advice:
