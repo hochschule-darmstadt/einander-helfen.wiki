@@ -31,7 +31,7 @@
 # WebApp
 The Web-Client for the 'einander-helfen' project has been written using [vuejs](https://vuejs.org/) with the [vuetify](https://vuetifyjs.com/en/) component library.
 
-The application is mainly split into two different functionalities, searching posts by entered search parameter and presenting the matching posts on the Posts page. The search can be triggered fromt he Home page or the searchbar in the header on the Posts page. 
+The application is mainly split into two different functionalities, searching posts by entered search parameter and presenting the matching posts on the Posts page. The search can be triggered from the Home page or the searchbar in the header on the Posts page. 
 
 
 ## Pages
