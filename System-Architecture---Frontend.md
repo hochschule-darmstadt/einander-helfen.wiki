@@ -54,11 +54,11 @@ The main feature is the search input group. It consists of five elements:
 * [Area-Select-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#areaselect-component): This dropdown allows the user to switch between looking for national (Germany) or international posts.
 * [Location-Input](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#locationsearchbar-component): This field tries to autocomplete the input to a german postal code and city combination if 'Deutschland' is selected in the Area-Select-Dropdown. If 'International' is selected, the autocomplete attempts to fill in a country name for geo queries.
 * [Radius-Dropdown](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Frontend#radius-component): Here the user can set a radius to search around the selected location.
-* Search-Button: With this button the search is being started. It redirects the user to the resultpage.
+* Search-Button: With this button the search is being started. It redirects the user to the posts page.
 
 The header is placed on the top of the page. It contains the logo from einander-helfen.org, a caption, a menu and an image carousel. Below the search input group are four cards. Every card represents one category. They are clickable and can be used for searching the shown tag.
 
-### ResultPage
+### Posts
 ![Result Page in desktop view](https://user-images.githubusercontent.com/73997608/106879086-00124380-66db-11eb-9ad0-146ba359c0ee.png)
 ![ResultPage in mobil view](images/ResultPageMobil.png)
 
