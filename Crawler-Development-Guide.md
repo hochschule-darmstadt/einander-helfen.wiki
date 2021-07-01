@@ -1,8 +1,10 @@
 # Development of the crawler
-Each crawler consists of at least two functions: `def parse(self, response, url)` and `def add_urls(self)`
+The crawlers must be placed in the directory `etl/data_extraction/scrapers`. Each crawler consists of at least two functions: `def parse(self, response, url)` and `def add_urls(self)`
 
 In the function `add_urls` all links to the subpages of the posts are collected. 
-The function `parse` analyses all web pages of posts and assigns the contents to the [data structure](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#data-model).
+The function `parse` analyses all web pages of posts and assigns the contents to the [data structure](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#data-model). To extract the data we use [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/).
+
+For further inspiration, you can look at the already implemented crawlers in [`etl/data_extraction/scrapers`](https://github.com/hochschule-darmstadt/einander-helfen/tree/master/etl/data_extraction/scrapers).
 
 The following example can be used as a template:
 ```python
