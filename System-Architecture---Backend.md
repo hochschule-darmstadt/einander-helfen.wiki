@@ -17,17 +17,17 @@
 # ETL (Extract/Transform/Load)
 Elasticsearch is a query engine for document-based data, which can be accessed via REST API and supports near real-time full text search. The data entries in Elasticsearch are called documents. Documents contain a JSON object and can be indexed by Elasticsearch. Documents have to be part of an index, which is a collection of documents. Because documents are not forced to have a specific set of attributes, queries across different categories of documents can be constructed.
 
-The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from ehrenamtsuche-hessen to this index, the data is preprocessed to JSON format using python scripts.
+The Elasticsearch instance for the einander-helfen project, is hosted under https://cai-einander-helfen.fbi.h-da.de/. It contains an index for all the posts. In order to store the source data from all supported websites to this index, the data is preprocessed to JSON format using python scripts.
 
 
 ## Overview
 To populate the Elasticsearch index an ETL batch process has been implemented.
-* If data exists, the upload data for the Elasticsearch index gets composed from the backed up data, otherwise this step is left out
 * The webscrappers scrape the portals from where the data should be acquired
 * Then the crawled data gets processed
   * New tags are being searched in the newly acquired data. These tags can be used to expand the current tag ontology
   * The tags then are being ranked according to their absolute (term) frequency
 * A backup of the enhanced data is created
+* If data exists, the upload data for the Elasticsearch index gets composed from the backed up data, otherwise this step is left out
 
 This process is shown in the following BPMN diagram.
 ![ETL BPMN diagram](images/einanderhelfen_etl_bpmn.png)
@@ -60,8 +60,8 @@ Inside the data_enhancement folder, an output folder gets created with a file ca
 ### Enhancement of geolocation
 The `lat_lon_enhancer.py` in `etl/data_enhancement/enhancement_location` is used to look up missing latitude and longitude for a given address. The lookup is done via the geopy API.
 
-The `lat_lon_enhancer.py` keeps track of previously looked up addresses by storing them as well as the search result in `etl/data_enhancement/enhancement_location/geocoder_lat_lon.csv`.
-Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv`. Running this enhancement step for the first time can take a while since geopy requires at least 1 second between each request.
+The `lat_lon_enhancer.py` keeps track of previously looked up addresses by storing them as well as the search result in `etl/data_enhancement/enhancement_location/geocoder_lat_lon.csv`. If no coordinates could be found for an address, these addresses are written to the file `etl/data_enhancement/enhancement_location/geocoder_blacklist.csv`. This prevents unnecessary queries.
+Whenever an address is looked up, the first step is to check `geocoder_lat_lon.csv` if the address has already been looked up in the past. The geopy API is only used, when there is no data for the requested address in `geocoder_lat_lon.csv` and `geocoder_blacklist.csv`. Running this enhancement step for the first time can take a while since geopy requires at least 1 second between each request.
 
 ### Detection and removal of duplicates
 Duplicates are detected by comparing the title and description of posts. If a match is found, all duplicates of the posts are removed.
@@ -69,7 +69,7 @@ Duplicates are detected by comparing the title and description of posts. If a ma
 `enhancement_exact_duplicates.py` in `etl/data_enhancement/enhancement_duplicates` contains the implementation of the detection and removal of duplicate posts. It uses the data within the `post_struct` section of the data instances as it doesn't contain HTML elements and therefore is unaffected by the visual representation of the data.
 
 ## Upload to an Elasticsearch index
-The first thing to check is whether the `posts` index exists. If this is the case, this index will be removed. This is done so that no remnants of the previous record exist. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`.
+At the beginning, a new temporary index `posts_tmp` is created. The new data is read into this index. After all new data has been read in, the index `posts` is deleted and reinitialised. After that the index is created again, where the `geo_location` is set to the type `geo_point`. This value must be valid or `null`. Then the index `posts_tmp` is reindexed to the index `posts`.
 
 The upload process to the Elasticsearch server reads the enhanced data from the filesystem and generates unique IDs based on the original link of the posts by hashing it as a md5 hash.
 
