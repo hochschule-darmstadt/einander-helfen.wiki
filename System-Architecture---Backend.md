@@ -29,10 +29,6 @@ To populate the Elasticsearch index an ETL batch process has been implemented.
 * A backup of the enhanced data is created
 * If data exists, the upload data for the Elasticsearch index gets composed from the backed up data, otherwise this step is left out
 
-This process is shown in the following BPMN diagram.
-![ETL BPMN diagram](images/einanderhelfen_etl_bpmn.png)
-
-
 ## Data extraction
 The extraction process starts with checking the file system of the scraper directory. Every scraper instance extends a base class from Scraper.py and is automatically executed on each execution of the main scraping function, which is imported and called in the main.py with `run_extraction()`. 
 
