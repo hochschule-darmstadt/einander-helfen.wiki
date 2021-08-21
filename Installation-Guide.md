@@ -52,12 +52,28 @@ $ cd <einander-helfen>/etl
 $ pip install -r requirements.txt
 ```
 
+## Running
+
 You then can run the ETL process by calling the `run_etl.sh` script which is located in the scripts directory. This assumes you have an ElasticSearch instance running at 127.0.0.1:9200.
 
 ```
 $ cd <einander-helfen>/etl/scripts
 $ ./run_etl.sh
 ```
+
+## Running on staging server
+
+To run the ETL process on the staging server, the shell command `screen` can be used. The `screen` command allows shell scripts to run in the background.
+
+```
+$ cd <einander-helfen>/etl/scripts
+$ screen
+$ ./run_etl.sh
+```
+
+Press Ctrl-A then Ctrl-D. This will detach your screen session but leave your processes running. You can now log out of the remote box. If you want to come back later, log on again and type screen -r This will resume your screen session, and you can see the output of your process. [(source)](https://arnab-k.medium.com/how-to-keep-processes-running-after-ending-ssh-session-c836010b26a3)
+
+## Testing
 
 You can execute the execute the tests which are located in the `test` directory with the following command.
 
