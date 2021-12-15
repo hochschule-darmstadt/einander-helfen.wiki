@@ -139,11 +139,12 @@ The example shows the function of the bundesfreiwilligendienst. The function sho
 
 In addition to the function, the function must be added to the `_function_map` in the constructor. See example:
 ```python
-self._function_map = {
-    ...
-    'bundesfreiwilligendienst': self._enhance_bundesfreiwilligendienst,
-    ...
-}
+def function_map():
+    return {
+        ...
+        'bundesfreiwilligendienst': self._enhance_bundesfreiwilligendienst,
+        ...
+    }
 ```
 
 # Adding the crawler in the frontend
