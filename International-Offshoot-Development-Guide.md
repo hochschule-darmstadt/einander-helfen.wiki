@@ -1,9 +1,11 @@
-# Required backend customizations
-To create an offshoot of einander-helfen.org, the backend needs to be extended in several places.
-In this documentation, these extensions are explained using the American offshoot as an example.
+# How the backend context management works
 
 ## Context selection via script
 To select the context in the backend for which the ETL process should be started, a parameter can be passed to the [`run_etl.sh`](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/scripts/run_etl.sh) script. With the flag `-c <context>` the context change is executed. If the parameter is not set, the backend will be executed with German context.
+
+# Required backend customizations
+To create an offshoot of einander-helfen.org, the backend needs to be extended in several places.
+In this documentation, these extensions are explained using the American offshoot as an example.
 
 ## Adding context specific crawlers
 The most important part of the backend are the crawlers. How a crawler is developed is already described in the following documentation: [Development of the crawler](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Crawler-Development-Guide#development-of-the-crawler)
