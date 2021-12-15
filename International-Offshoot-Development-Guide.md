@@ -1,6 +1,5 @@
 # Required backend customizations
 To create an offshoot of einander-helfen.org, the backend needs to be extended in several places.
-
 In this documentation, these extensions are explained using the American offshoot as an example.
 
 ## Context selection via script
