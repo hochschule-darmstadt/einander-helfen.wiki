@@ -1,10 +1,10 @@
 # Development of the crawler
-The crawlers must be placed in the directory `etl/data_extraction/scrapers`. Each crawler consists of at least two functions: `def parse(self, response, url)` and `def add_urls(self)`
+The crawlers must be placed in the directory `etl/data_extraction/scrapers/de`. Each crawler consists of at least two functions: `def parse(self, response, url)` and `def add_urls(self)`
 
 In the function `add_urls` all links to the subpages of the posts are collected. 
 The function `parse` analyses all web pages of posts and assigns the contents to the [data structure](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture#data-model). To extract the data we use [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/).
 
-For further inspiration, you can look at the already implemented crawlers in [`etl/data_extraction/scrapers`](https://github.com/hochschule-darmstadt/einander-helfen/tree/master/etl/data_extraction/scrapers).
+For further inspiration, you can look at the already implemented crawlers in [`etl/data_extraction/scrapers/de`](https://github.com/hochschule-darmstadt/einander-helfen/tree/master/etl/data_extraction/scrapers/de).
 
 The following example can be used as a template:
 ```python
@@ -125,7 +125,7 @@ class TemplateScraper(Scraper):
 
 # Customise the enhancement process
 After you have developed the crawler, you have to add an enhancement method for the crawler.
-This function must be added in the following file:`etl/data_enhancement/enhance_data.py`
+This function must be added in the following file:`etl/data_enhancement/enhancement_contexts/enhance_data_de.py`
 
 ```python
 def _enhance_bundesfreiwilligendienst(self):
