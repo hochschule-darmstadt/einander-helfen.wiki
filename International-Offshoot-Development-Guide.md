@@ -26,6 +26,6 @@ def function_map():
 ```
 
 ## Create and customize tags and their synonyms for search  
-For collecting new tags or new categories, respectively, a file named `<context>-Tags-einander-helfen.csv` is needed for each context, which contains all tags and their synonyms. This file must be deposited in the folder [`/etl/data_enhancement`](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl/data_enhancement), see for example [`us-tags-help-each-other.csv`](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/data_enhancement/us-Tags-einander-helfen.csv).
+For collecting new tags or new categories, respectively, a file named `<context>-Tags-einander-helfen.csv` is needed for each context, which contains all tags and their synonyms. This file must be deposited in the folder [`/etl/data_enhancement`](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl/data_enhancement), see [`us-tags-help-each-other.csv`](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/data_enhancement/us-Tags-einander-helfen.csv).
 
 When the crawlers for the context have been run successfully for the first time, this file must be updated and then copied to the [`/app/src/assets/resources/tags`](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/app/src/assets/resources/tags) folder.
