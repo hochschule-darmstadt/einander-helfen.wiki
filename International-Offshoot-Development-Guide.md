@@ -7,6 +7,43 @@ To select the context in the backend for which the ETL process should be started
 To create an offshoot of einander-helfen.org, the backend needs to be extended in several places.
 In this documentation, these extensions are explained using the American offshoot as an example.
 
+## Relevant project structures
+When adding a context, only the selected files or folders need to be added. The rest of the files do not need to be changed.
+```
+etl/
+├── data_enhancement/
+│   ├── enhancement_contexts/
+│   │   ├── enhance_data_de.py
+│   │   ├── enhance_data_us.py
+│   │   ├── enhance_data_<context>.py <---------[context specific enhancement directory]
+│   │   └── ...
+│   ├── enhancement_duplicates/
+│   ├── enhancement_location/
+│   ├── enhancement_tags/
+│   ├── enhancement_transation/
+│   ├── de-Tags-einander-helfen.csv
+│   ├── us-Tags-einander-helfen.csv
+│   ├── <context>-Tags-einander-helfen.csv <----[context specific tags directory]
+│   ├── ...
+│   └── enhance_data.py
+├── data_extraction/
+│   ├── scrapers/
+│   │   ├── de/
+│   │   ├── us/
+│   │   ├── <context>/ <------------------------[context specific crawler directory]
+│   │   └── ...
+│   ├── scrape_data.py
+│   └── scraper.py
+├── data_management/
+├── reporting/
+├── scripts/
+├── shared/
+├── upload_to_elasticsearch/
+├── execute_elastic_upload.py
+└── main.py
+```
+In the following sections, the required files will be discussed in more detail.
+
 ## Adding context specific crawlers
 The most important part of the backend are the crawlers. How a crawler is developed is already described in the following documentation: [Development of the crawler](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Crawler-Development-Guide#development-of-the-crawler)
 
