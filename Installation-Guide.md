@@ -39,16 +39,16 @@ $ python3 latloncitysize_enrichment.py
 ### Hosting
 * The two servers hosting each environment are hosted on [Hetzner Cloud](https://console.hetzner.cloud/).
 * The following domains for this project are registered on [Strato](https://www.strato.de/):
-  * [einander-helfen.org](https://einander-helfen.org)
-  * [einander-helfen.com](https://einander-helfen.com)
-  * [ehrenamt.me](https://ehrenamt.me)
-  * [freiwilligenarbeit.me](https://freiwilligenarbeit.me)
-  * [freiwilligendienst.me](https://freiwilligendienst.me)
-  * [mein-ehrenamt.me](https://mein-ehrenamt.me)
-  * [mein-freiwilligendienst.me](https://mein-freiwilligendienst.me)
-  * [meine-freiwilligenarbeit.me](https://meine-freiwilligenarbeit.me)
-  * [helpfulness.de](https://helpfulness.de)
-  * [helpfulness.net](https://helpfulness.net)
+  * [einander-helfen.org](http://einander-helfen.org)
+  * [einander-helfen.com](http://einander-helfen.com)
+  * [ehrenamt.me](http://ehrenamt.me)
+  * [freiwilligenarbeit.me](http://freiwilligenarbeit.me)
+  * [freiwilligendienst.me](http://freiwilligendienst.me)
+  * [mein-ehrenamt.me](http://mein-ehrenamt.me)
+  * [mein-freiwilligendienst.me](http://mein-freiwilligendienst.me)
+  * [meine-freiwilligenarbeit.me](http://meine-freiwilligenarbeit.me)
+  * [helpfulness.de](http://helpfulness.de)
+  * [helpfulness.net](http://helpfulness.net)
 
 ### System Requirements
 
