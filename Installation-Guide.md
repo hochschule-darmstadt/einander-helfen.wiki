@@ -2,28 +2,35 @@
 
 ## Frontend
 
-_For development and building you need to have [nodejs and npm](https://nodejs.org/en/) installed on your machine._
+_For development and building you need to have [nodejs and yarn](https://nodejs.org/en/) installed on your machine._
 
 Clone this repository via git and install the dependencies:
 
 ```
 $ git clone https://github.com/hochschule-darmstadt/einander-helfen.git
 $ cd <einander-helfen>/app
-$ npm i
+$ yarn install
 ```
 
-Afterwards you can run the local development server via npm serve command. The page will be available under `http://localhost:8080/`
+Afterwards you can run the local development server via yarn serve command. The page will be available under `http://localhost:8080/`
 
 ```
-$ npm run serve
+$ yarn serve
 ```
 
-To run a build for productive use run the npm build.
+To run a build for productive use:
+```
+$ yarn run build:production
+```
+
+To run a build for staging/development use:
+```
+$ yarn run build:staging
+```
+
 All emitted assets are then to be found in the `/app/dist` directory.
 
-```
-$ npm run build
-```
+
 
 The cities, their postcodes and their sizes may change over time.
 The `csv` file can be updated with a python script.
@@ -63,7 +70,7 @@ These variables are set on startup via the `/etc/profile.d/einander_helfen.sh` s
 
 #### Github Actions Deployment
 On the production and staging server the deployment of the frontend is done using Github Actions. The upload to the server is done using rsync (via the “deployment” user). The Github Actions config can be found in the repository (split into [staging](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/.github/workflows/deployStaging.yml) and [production](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/.github/workflows/deployProduction.yml)).
-For local development [see below](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend).
+For local development [see above](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend).
 
 
 #### Cronjobs
@@ -100,7 +107,7 @@ It is deployed using docker and being served via the `/api/analytics` endpoint o
 * **Admin Backend** (Staging): https://staging.einander-helfen.org/api/analytics
 * **Admin Backend** (Production): https://einander-helfen.org/api/analytics
 
-#### Nginx
+#### nginx
 **Location:** `/etc/nginx`
 Nginx is used as the reverse proxy which serves all of the backend services to the public.  
 It also takes care of serving/redirecting to HTTPS (in combination with the LetsEncrypt Certbot).  
