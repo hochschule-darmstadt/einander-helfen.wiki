@@ -162,3 +162,25 @@ The example shows how the crawler for the Bundesfreiwilligendienst was added.
     </a>
 </li>
 ```
+
+# Manually running the crawler
+To run the ETL process on the staging/production server, the shell command `screen` can be used. The `screen` command allows shell scripts to run in the background.
+
+```
+$ cd <einander-helfen>/etl/scripts
+$ screen
+$ ./run_etl.sh
+```
+
+Press Ctrl-A then Ctrl-D. This will detach your screen session but leave your processes running. You can now log out of the remote box. If you want to come back later, log on again and type screen -r This will resume your screen session, and you can see the output of your process. [(source)](https://arnab-k.medium.com/how-to-keep-processes-running-after-ending-ssh-session-c836010b26a3)
+
+# Testing the crawler
+
+You can execute the execute the tests which are located in the `test` directory with the following command.
+
+```
+$ cd <einander-helfen>/etl
+$ python3 -m unittest
+```
+
+For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read.
