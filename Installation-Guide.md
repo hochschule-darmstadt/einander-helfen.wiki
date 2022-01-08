@@ -1,10 +1,6 @@
 # Installation Guide
-- [Frontend](#frontend)
-- [Backend (ETL Process)](#backend-etl-process)
 
-
-
-# Frontend
+## Frontend
 
 _For development and building you need to have [nodejs and npm](https://nodejs.org/en/) installed on your machine._
 
@@ -38,48 +34,69 @@ $ cd <einander-helfen>/app/src/resources/locations
 $ python3 latloncitysize_enrichment.py
 ```
 
+## Backend / Deployment
+
+### System Requirements
+
+#### Environment Variables
+
+The following environment variables must be set on the host to run the system:
+
+* **ROOT_DIR**: The root path of the [ETL](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend#etl-extracttransformload) folder  
+  (e.g. `/home/einander-helfen/etl`)
+
+These variables are set on startup via the `/etc/profile.d/einander_helfen.sh` script.
+
+#### Github Actions Deployment
+On the production and staging server the deployment of the frontend is done using Github Actions. The upload to the server is done using rsync (via the “deployment” user). The Github Actions config can be found in the repository (split into [staging](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/.github/workflows/deployStaging.yml) and [production](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/.github/workflows/deployProduction.yml)).
+For local development [see below](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend).
 
 
-# Backend (ETL Process)
+#### Cronjobs
+cron is used for regularly occurring tasks. At the moment, the following two cronjobs are active:
 
-_To run the ETL process you need to have [python3 and pip3](https://www.python.org/downloads/) installed._
+* **Scraper Initialization** (every day, ran by the "etl" user)  
+  Runs the daily scraping process for acquiring the information presented in the frontend.
+* **Certbot Renewal** (ever 12h, ran by the "root" user)  
+  Checks the LetsEncrypt certificates and renews them if necessary.
 
-Clone this repository via git and install the dependencies:
+There is no need for extra installation since cron is pre-installed in Ubuntu distributions.
 
-```
-$ git clone https://github.com/hochschule-darmstadt/einander-helfen.git
-$ cd <einander-helfen>/etl
-$ pip install -r requirements.txt
-```
+#### Python3 / Pip3
+python3 is used for the backend [ETL process](https://github.com/hochschule-darmstadt/einander-helfen/wiki/System-Architecture---Backend).  
+If python3 is not installed by default on your system you can use [this guide](https://docs.python-guide.org/starting/install3/linux/).  
+For the pip installation you can use [this guide](https://linuxize.com/post/how-to-install-pip-on-ubuntu-18.04/).
 
-## Running
+### Deployed Services
 
-You then can run the ETL process by calling the `run_etl.sh` script which is located in the scripts directory. This assumes you have an ElasticSearch instance running at 127.0.0.1:9200.
+#### ElasticSearch
+**Location:** `/etc/elasticsearch`
 
-```
-$ cd <einander-helfen>/etl/scripts
-$ ./run_etl.sh
-```
+ElasticSearch is used as the main data storage and query system.  
+It may either be installed directly on the hosts (see [this guide](https://linuxize.com/post/how-to-install-elasticsearch-on-ubuntu-20-04/)) or deployed via docker (see [docker-compose file](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/docker-compose.yml)).  
+At the moment, the docker deployment is only used for local development, while the servers (staging/production) use a “native” installation as a system service.  
+The service is not exposing any public ports, it is served via the `/api/_search` and `/api/_docs` endpoints of the nginx.
 
-## Running on staging server
+#### Matomo
+**Location:** `/home/matomo`
 
-To run the ETL process on the staging server, the shell command `screen` can be used. The `screen` command allows shell scripts to run in the background.
+Matomo is used as the analytics backend for the portal.  
+It is deployed using docker and being served via the `/api/analytics` endpoint of the nginx.
 
-```
-$ cd <einander-helfen>/etl/scripts
-$ screen
-$ ./run_etl.sh
-```
+* **Admin Backend** (Staging): https://staging.einander-helfen.org/api/analytics
+* **Admin Backend** (Production): https://einander-helfen.org/api/analytics
 
-Press Ctrl-A then Ctrl-D. This will detach your screen session but leave your processes running. You can now log out of the remote box. If you want to come back later, log on again and type screen -r This will resume your screen session, and you can see the output of your process. [(source)](https://arnab-k.medium.com/how-to-keep-processes-running-after-ending-ssh-session-c836010b26a3)
+#### Nginx
+**Location:** `/etc/nginx`
+Nginx is used as the reverse proxy which serves all of the backend services to the public.  
+It also takes care of serving/redirecting to HTTPS (in combination with the LetsEncrypt Certbot).  
+It currently exposes the following endpoints:
 
-## Testing
+* **Root/Frontend Endpoints** (Path: `/`)  
+  Serves the frontend and all its assets.
+* **ElasticSearch Endpoints** (Path: `/api/_search`, `/api/_doc`)  
+  Serves the ElasticSearch query endpoints for the "posts" index.
+* **Matomo Endpoint** (Path: `/api/analytics`)  
+  Serves the Matomo analytics service
 
-You can execute the execute the tests which are located in the `test` directory with the following command.
 
-```
-$ cd <einander-helfen>/etl
-$ python3 -m unittest
-```
-
-For more information [README from ETL](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl) can be read.
