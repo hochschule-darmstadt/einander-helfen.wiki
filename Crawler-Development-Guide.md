@@ -164,6 +164,18 @@ The example shows how the crawler for the Bundesfreiwilligendienst was added.
 ```
 
 # Manually running the crawler
+
+_To run the ETL process you need to have [python3 and pip3](https://www.python.org/downloads/) installed._
+
+Clone this repository via git and install the dependencies:
+
+```
+$ git clone https://github.com/hochschule-darmstadt/einander-helfen.git
+$ cd <einander-helfen>/etl
+$ pip install -r requirements.txt
+```
+
+You then can run the ETL process by calling the `run_etl.sh` script which is located in the scripts directory. This assumes you have an ElasticSearch instance running at 127.0.0.1:9200.
 To run the ETL process on the staging/production server, the shell command `screen` can be used. The `screen` command allows shell scripts to run in the background.
 
 ```
