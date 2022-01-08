@@ -10,7 +10,7 @@
 # Development Workflow
 [openartbrowser Development Workflow](https://github.com/hochschule-darmstadt/openartbrowser/wiki/Developer-guide#development-workflow)
 
-The staging system is available at [einander-helfen staging](https://cai-einander-helfen-staging.fbi.h-da.de/).
+The staging system is available at [staging.einander-helfen.org](https://staging.einander-helfen.org/).
 
 The live system is available at [einander-helfen.org](https://einander-helfen.org/).
 
