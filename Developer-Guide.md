@@ -42,7 +42,7 @@ Currently there is one task that is executed via cron. The cron job is explained
 It's important that the etl user owns the python code which is pulled from the git repository. This command opens the crontab-file which looks similar to this:
 ```
 # m h  dom mon dow   command
-0 1 * * * /home/etl/einander-helfen/etl/scripts/run_etl.sh
+0 1 * * * /home/einander-helfen/etl/scripts/run_etl.sh
 ```
 
 As you can see you can define following columns:
