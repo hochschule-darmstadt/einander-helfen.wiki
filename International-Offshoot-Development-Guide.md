@@ -66,3 +66,41 @@ def function_map():
 For collecting new tags or new categories, respectively, a file named `<context>-Tags-einander-helfen.csv` is needed for each context, which contains all tags and their synonyms. This file must be deposited in the folder [`/etl/data_enhancement`](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/etl/data_enhancement), see [`us-tags-help-each-other.csv`](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/data_enhancement/us-Tags-einander-helfen.csv).
 
 When the crawlers for the context have been run successfully for the first time, this file must be updated and then copied to the [`/app/src/assets/resources/tags`](https://github.com/hochschule-darmstadt/einander-helfen/tree/staging/app/src/assets/resources/tags) folder.
+
+# Execution
+- The crawling and enhancement are executed by running:
+    ```bash
+    # Run german context 
+    python3 main.py 
+    python3 main.py -c DE
+    
+    # Run us context 
+    python3 main.py -c US
+    
+    # Run custom context 
+    python3 main.py -c <context>
+    ```
+- The indexing to the post index can be executed by running:
+    ```bash
+    # Run german context 
+    python3 execute_elastic_upload.py 
+    python3 execute_elastic_upload.py -c DE
+    
+    # Run us context 
+    python3 execute_elastic_upload.py -c US
+    
+    # Run custom context 
+    python3 execute_elastic_upload.py -c <context>
+    ```
+- Both steps are automatically executed by a cron job on the live server which executes the bash script located in the scripts folder:
+    ```bash
+    # Run german context 
+    run_etl.sh 
+    run_etl.sh -c DE
+    
+    # Run us context 
+    run_etl.sh -c US
+    
+    # Run custom context 
+    run_etl.sh -c <context>
+    ```
