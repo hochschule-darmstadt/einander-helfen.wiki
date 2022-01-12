@@ -9,13 +9,13 @@ In this documentation, these extensions are explained using the American offshoo
 
 ## Relevant project structures
 When adding a context, only the selected files or folders need to be added. The rest of the files do not need to be changed.
-```
+```shell
 etl/
 ├── data_enhancement/
 │   ├── enhancement_contexts/
 │   │   ├── enhance_data_de.py
 │   │   ├── enhance_data_us.py
-│   │   ├── enhance_data_<context>.py <---------[context specific enhancement directory]
+│   │   ├── enhance_data_<context>.py <-----------[context specific enhancement directory]
 │   │   └── ...
 │   ├── enhancement_duplicates/
 │   ├── enhancement_location/
@@ -23,14 +23,14 @@ etl/
 │   ├── enhancement_transation/
 │   ├── de-Tags-einander-helfen.csv
 │   ├── us-Tags-einander-helfen.csv
-│   ├── <context>-Tags-einander-helfen.csv <----[context specific tags directory]
+│   ├── <context>-Tags-einander-helfen.csv <------[context specific tags directory]
 │   ├── ...
 │   └── enhance_data.py
 ├── data_extraction/
 │   ├── scrapers/
 │   │   ├── de/
 │   │   ├── us/
-│   │   ├── <context>/ <------------------------[context specific crawler directory]
+│   │   ├── <context>/ <--------------------------[context specific crawler directory]
 │   │   └── ...
 │   ├── scrape_data.py
 │   └── scraper.py
