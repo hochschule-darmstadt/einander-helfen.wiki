@@ -7,6 +7,7 @@
   * [**Crawler Development Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Crawler-Development-Guide)
   * [**International Offshoot Development Guide**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/International-Offshoot-Development-Guide)
   * [**Image Optimization**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Image-Optimization)
+  * [**Lighthouse performance optimization**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Lighthouse-performance-optimization)
 - [**Coding Conventions**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Coding-Conventions)
   * [**TypeScript**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/TypeScript)
   * [**Vue/Vuetify**](https://github.com/hochschule-darmstadt/einander-helfen/wiki/Vue-Vuetify)
