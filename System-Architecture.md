@@ -44,6 +44,7 @@ Post(JSON Object)
 						zipcode: String
 						city: String
 						street: String
+						continent: String
 						]
 			* task: String    [[copy of Post-attribute, but cleaned up]]
 			* target_group: String		[[copy of Post-attribute, but cleaned up]]
