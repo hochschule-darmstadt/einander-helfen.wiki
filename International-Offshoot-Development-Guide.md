@@ -17,6 +17,8 @@ etl/
 │   │   ├── enhance_data_us.py
 │   │   ├── enhance_data_<context>.py <-----------[context specific enhancement directory]
 │   │   └── ...
+│   ├── enhancement_continents/
+│   │   ├── enhancement_continents.py <-----------[context specific continent translations]
 │   ├── enhancement_duplicates/
 │   ├── enhancement_location/
 │   ├── enhancement_tags/
@@ -60,6 +62,17 @@ def function_map():
     return {
         'volunteermatch': _enhance_volunteermatch,
     }
+```
+
+### Adding context specific continent translations
+For the enhancement of the entries with continents, a translation of all continents, in the file `[enhancement_continents.py](https://github.com/hochschule-darmstadt/einander-helfen/blob/staging/etl/data_enhancement/enhancement_continents/enhancement_continents.py)`, must be added for each context.
+
+```python
+continents = {
+    'de': ['Pazifik','Afrika','Australien','Asien','Europa','Nordamerika','Südamerika','Antarktis'],
+    'us': ['Pacific','Africa','Australia','Asia','Europe','North America','South America','Antarctica'],
+    '<context>': [...],
+}
 ```
 
 ### Create and customize tags and their synonyms for search  
