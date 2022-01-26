@@ -117,3 +117,10 @@ When the crawlers for the context have been run successfully for the first time,
     # Run custom context 
     run_etl.sh -c <context>
     ```
+
+# Deployment
+The US offshoot is currently (manually) deployed on the old production server:
+`141.100.60.78`
+[https://us.einander-helfen.org/](us.einander-helfen.org)
+
+The ETL process is started in the US context and the frontend is build using the english I18N.
